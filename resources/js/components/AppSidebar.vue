@@ -50,6 +50,12 @@ const platformNavItems: NavItem[] = [
         href: '/tiendas',
         icon: Store,
     },
+    {
+        title: 'Monitoreo',
+        href: '/pulse',
+        icon: BarChart3,
+        fullPage: true,
+    },
 ];
 
 const adminNavItems: NavItem[] = [

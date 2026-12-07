@@ -1,26 +1,28 @@
 # 50 imágenes de productos para minimarket (Perú)
 
-Documento para generar las fotos de los productos del catálogo. La medida se
-basa en la tarjeta real del catálogo (`ProductCard.vue`), que usa un contenedor
-**vertical 4:5**, no cuadrado.
+Documento para generar imágenes de ejemplo para el catálogo. La tarjeta real
+(`ProductCard.vue`) usa un marco cuadrado; las medidas de exportación que siguen
+son recomendaciones y no sustituyen las reglas de carga del formulario.
 
 ## Especificación de la imagen
 
-| Campo              | Valor                                                   |
-| ------------------ | ------------------------------------------------------- |
-| Proporción         | **4:5 vertical**                                        |
-| Generar a          | **1024 × 1280 px** (4:5)                                |
-| Guardar/exportar a | **800 × 1000 px**                                       |
-| Formato final      | **WEBP** (calidad 80–85)                                |
-| Fondo              | Blanco puro o transparente                              |
-| Producto           | Centrado, entero, ocupando ~80 % del cuadro             |
-| Iluminación        | Estudio suave, sombra sutil                             |
-| Ángulo             | Frontal, mismo ángulo para todos                        |
-| Extras             | Sin manos, personas, texto superpuesto ni marca de agua |
+| Campo              | Valor |
+| ------------------ | --- |
+| Proporción         | **1:1 cuadrada**, para coincidir con `ProductCard.vue`. |
+| Generar a          | **1024 × 1024 px**. |
+| Guardar/exportar a | **800 × 800 px**, como recomendación. |
+| Formato final      | **WEBP** (calidad 80–85); el formulario también acepta JPG, JPEG y PNG. |
+| Dimensiones válidas | De **200 × 200** a **4000 × 4000 px**. |
+| Peso máximo        | **4 MB**. |
+| Fondo              | Blanco o transparente. |
+| Producto           | Centrado, entero, ocupando ~80 % del cuadro. |
+| Iluminación        | Estudio suave, sombra sutil. |
+| Ángulo             | Frontal, mismo ángulo para todos. |
+| Extras             | Sin manos, personas, texto superpuesto ni marca de agua. |
 
-La tarjeta se muestra a un máximo de **285 px** de ancho y la miniatura que usa
-el catálogo/POS se guarda a **400 px** por lado. Por eso **800 × 1000 px** es
-suficiente y mantiene el detalle.
+La miniatura se genera con un máximo predeterminado de **400 px** por lado.
+`MEDIA_THUMBNAIL_SIZE` está declarado en la configuración, pero el flujo actual
+de subida no pasa ese valor al servicio.
 
 ## Prompt base
 
@@ -29,7 +31,7 @@ Copiar este bloque y reemplazar `{{PRODUCTO}}` por el asunto de cada producto:
 ```text
 Product packshot photography of {{PRODUCTO}}, front view, entire package visible,
 centered, filling about 80% of the frame, soft studio lighting, pure white
-background, subtle soft shadow, realistic, high resolution, vertical 4:5
+background, subtle soft shadow, realistic, high resolution, square 1:1
 composition, no people, no hands, no extra objects, no overlaid text, no watermark.
 ```
 
@@ -47,7 +49,7 @@ watermark, logo overlay, text artifacts, deformed packaging
 Product packshot photography of a 500 ml Inca Kola plastic bottle, yellow label
 with red details, front view, entire package visible, centered, filling about 80%
 of the frame, soft studio lighting, pure white background, subtle soft shadow,
-realistic, high resolution, vertical 4:5 composition, no people, no hands, no
+realistic, high resolution, square 1:1 composition, no people, no hands, no
 extra objects, no overlaid text, no watermark.
 ```
 
@@ -108,13 +110,13 @@ extra objects, no overlaid text, no watermark.
 
 ## Checklist antes de subir
 
-- La imagen es **4:5 vertical** y el producto se ve completo.
+- La imagen es **cuadrada** y el producto se ve completo.
 - Fondo blanco o transparente, sin objetos extra.
 - El producto ocupa ~80 % del cuadro y está centrado.
 - No hay manos, personas ni marcas de agua.
 - La etiqueta se ve legible; si la IA deformó el texto, corregirlo o usar una
   etiqueta genérica con los colores reales.
-- Exportar en **WEBP** a **800 × 1000 px** y menos de **4 MB**.
+- Exportar preferentemente en **WEBP** a **800 × 800 px** y menos de **4 MB**.
 - Subir desde **Productos → Nuevo/Editar producto**.
 
 > Las marcas se usan solo como referencia del producto real. Si necesitas evitar

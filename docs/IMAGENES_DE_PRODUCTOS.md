@@ -1,46 +1,39 @@
 # Imágenes de productos
 
-Todas las tarjetas del catálogo usan el mismo cuadro de imagen, por eso las fotos
-deben subirse con una proporción uniforme. Si se suben imágenes de tamaños muy
-distintos, se verán más pequeñas o con más espacio en blanco dentro de la tarjeta.
+El formulario valida las imágenes en `ProductRequest` y las guarda mediante
+`App\Services\Media\MediaService`. El catálogo las muestra dentro de un marco
+cuadrado; para aprovecharlo mejor, se recomienda usar imágenes cuadradas.
 
-## Especificación recomendada
+## Requisitos de carga
 
-| Campo                             | Valor                                        |
-| --------------------------------- | -------------------------------------------- |
-| Proporción                        | **4:5 (vertical, más alta que ancha)**       |
-| Tamaño recomendado                | **800 × 1000 px**                            |
-| Mínimo aceptado por la validación | 200 × 200 px                                 |
-| Máximo aceptado                   | 4000 × 4000 px                               |
-| Peso máximo                       | 4 MB                                         |
-| Formato recomendado               | **WEBP** (también se aceptan JPG y PNG)      |
-| Fondo                             | Blanco o transparente                        |
-| Composición                       | Producto centrado, ocupando ~80 % del cuadro |
+| Campo | Valor |
+| --- | --- |
+| Proporción recomendada | **1:1 (cuadrada)** |
+| Tamaño recomendado | **800 × 800 px**; es una recomendación, no una regla adicional. |
+| Dimensiones aceptadas | Desde **200 × 200** hasta **4000 × 4000 px**. |
+| Tamaño máximo del archivo | **4 MB** (`MEDIA_MAX_SIZE=4096`, en KB). |
+| Formatos aceptados | JPG, JPEG, PNG y WEBP. |
+| Encuadre recomendado | Producto centrado y completo; fondo neutro o transparente. |
 
-Las imágenes se aceptan desde **Productos → Nuevo producto / Editar producto**.
+Se pueden cargar desde **Productos → Nuevo producto / Editar producto**.
 
-## Cómo se muestran
+## Presentación en el catálogo
 
-- La tarjeta (`resources/js/components/ProductCard.vue`) mide como máximo
-  **285 px** de ancho y reserva un contenedor **vertical 4:5** para todas las
-  fotos, así que todas las tarjetas tienen el mismo tamaño independientemente de
-  la imagen.
-- El nombre del producto reserva espacio para **3 líneas**, de modo que los
-  precios queden alineados aunque el nombre sea corto.
-- La foto se muestra con `object-contain`: nunca se recorta, pero si la imagen no
-  es 4:5 puede quedar espacio en blanco a los lados.
-- El catálogo usa una rejilla uniforme de 2 columnas en móvil y hasta 4 en
-  escritorio.
+- `ProductCard.vue` usa un contenedor `aspect-square` y muestra la imagen con
+  `object-contain`; una proporción distinta puede dejar espacio libre dentro del
+  marco.
+- El nombre del producto ocupa hasta **dos líneas**.
+- La cuadrícula usa columnas autoajustables con un ancho mínimo; no tiene un
+  número fijo de columnas ni un ancho máximo fijo para cada tarjeta.
 
-## Miniaturas
+## Originales y miniaturas
 
-Al subir una imagen, `App\Services\Media\MediaService` guarda:
+`MediaService` guarda el original y una miniatura con nombre UUID bajo
+`products/tenant_{id}/` en el disco configurado. El controlador de producto usa
+el tamaño predeterminado de **400 px** para la miniatura; si GD no está disponible,
+se guarda el contenido original como alternativa.
 
-1. La imagen original en `storage/app/public/products/tenant_{id}/`.
-2. Una miniatura de máximo **400 px** por lado (generada con GD), que es la que
-   se usa en el catálogo y en el POS.
-
-Los archivos se sirven desde `/storage/...`, por lo que debe existir el enlace
-`public/storage` (`php artisan storage:link`).
-
-El disco de almacenamiento se configura con `MEDIA_DISK` (por defecto `public`).
+Con `MEDIA_DISK=public` (valor predeterminado), los archivos locales se sirven
+desde `/storage/...`; crea el enlace con `php artisan storage:link`. `MEDIA_DISK`
+también puede configurarse como `s3`. Consulta [Configuración del entorno](CONFIGURACION.md)
+para más detalles.

@@ -4,11 +4,13 @@ namespace App\Providers;
 
 use App\Models\User;
 use Carbon\CarbonImmutable;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Laravel\Pulse\Facades\Pulse;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -27,7 +29,10 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configureDefaults();
 
+        Pulse::user(fn (Authenticatable $user): array => ['name' => 'Usuario']);
+
         Gate::define('manage-platform', fn (User $user) => $user->isSuperAdmin());
+        Gate::define('viewPulse', fn (?User $user): bool => $user?->isSuperAdmin() ?? false);
         Gate::define('manage-catalog', fn (User $user) => $user->isAdmin());
         Gate::define('manage-tenant', fn (User $user) => $user->isAdmin());
         Gate::define('view-reports', fn (User $user) => $user->isAdmin());

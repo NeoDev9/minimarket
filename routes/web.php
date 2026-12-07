@@ -31,7 +31,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     // Operación de la tienda (requiere tenant)
-    Route::middleware('tenant')->group(function () {
+    Route::middleware(['tenant', 'store.pulse'])->group(function () {
         // Punto de venta (solo cajeros)
         Route::middleware('can:operate-pos')->group(function () {
             Route::get('punto-de-venta', [PosController::class, 'index'])->name('punto-venta.index');

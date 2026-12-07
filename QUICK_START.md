@@ -1,256 +1,107 @@
-# 🚀 Quick Start - SaaS Minimarket
+# Inicio rápido
 
-## 1️⃣ Instalación Inicial (una sola vez)
+Guía para instalar el proyecto en local y levantar Laravel junto con Vite.
 
-```bash
-# Instalar dependencias PHP
+## Requisitos
+
+- PHP 8.3+ dentro de la serie compatible con `^8.3` y Composer 2.
+- Node.js y npm.
+- SQLite (configurado por defecto) o una base de datos compatible configurada en `.env`.
+
+## Instalación
+
+Desde la raíz del proyecto, ejecuta en PowerShell:
+
+```powershell
 composer install
-
-# Instalar dependencias Node
-npm install
-
-# Configurar .env
-cp .env.example .env
-
-# Generar app key
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 php artisan key:generate
-
-# Crear base de datos y seeders
-php artisan migrate:fresh --seed
-```
-
-## 2️⃣ Iniciar Desarrollo
-
-**Terminal 1 - Backend:**
-
-```bash
-composer run dev
-```
-
-**Terminal 2 - Frontend:**
-
-```bash
-npm run dev
-```
-
-## 3️⃣ Acceder a la App
-
-- 🌐 URL: http://localhost:8000
-- 📧 Email: `demo@example.com`
-- 🔐 Password: `password`
-
-## 4️⃣ Funcionalidades Disponibles
-
-### ✅ Completadas
-
-- Login/Logout (Fortify)
-- Dashboard (placeholder)
-- **Productos CRUD** ← Funcional 100%
-    - Listar productos
-    - Crear producto (con imagen S3)
-    - Editar producto
-    - Eliminar producto
-- Multi-tenant isolation (verificado)
-- Responsivo (mobile + desktop)
-
-### ⏳ Próximas (Fase 4)
-
-- Categorías CRUD
-- Clientes/Proveedores
-- Compras/Ventas
-- POS Interactivo
-- Dashboard con gráficas
-- Reportes
-
----
-
-## 🧪 Verificar que todo Funciona
-
-### Tests Backend
-
-```bash
-php artisan test
-# Debe mostrar: 11 passed
-```
-
-### Tests Frontend
-
-```bash
-npm run test
-# Debe mostrar: 3+ passed
-```
-
-### Tipos TypeScript
-
-```bash
-npm run types:check
-# Debe mostrar: 0 errors
-```
-
-### Linting
-
-```bash
-composer run lint:check
-npm run check
-# Ambos sin errores
-```
-
----
-
-## 📸 Flujos de Uso
-
-### Crear un Producto
-
-1. Haz login
-2. Click en "Productos" en sidebar
-3. Click "Nuevo Producto"
-4. Llena el formulario:
-    - Nombre, descripción
-    - Categoría
-    - Precio, costo, stock
-    - Sube una imagen (JPG/PNG/WEBP, <4MB)
-5. Click "Crear Producto"
-6. ✅ Aparece toast de éxito
-
-### Editar un Producto
-
-1. En listado de productos
-2. Click "Editar" en un producto
-3. Modifica datos
-4. Click "Guardar Cambios"
-5. ✅ Producto actualizado
-
-### Eliminar un Producto
-
-1. En listado de productos
-2. Click "Eliminar" en un producto
-3. Confirma en modal
-4. ✅ Producto eliminado
-
----
-
-## 🔧 Comandos Útiles
-
-```bash
-# Limpiar caché
-php artisan optimize:clear
-
-# Reset base de datos
-php artisan migrate:fresh --seed
-
-# Ver rutas disponibles
-php artisan route:list
-
-# Generar tipos desde TypeScript
-npm run types:check
-
-# Linter automático
-composer run lint           # Fix
-composer run lint:check     # Solo verificar
-npm run check              # Fix
-npm run check:fix          # Fix
-```
-
----
-
-## 🌍 Multi-Tenant Demo
-
-**La app viene con 2 tenants pre-cargados:**
-
-**Tenant 1: Demo Store**
-
-- Email: `demo@example.com`
-- Contraseña: `password`
-- 20 productos pre-cargados
-
-**Tenant 2: Another Store**
-
-- Email: `another@example.com`
-- Contraseña: `password`
-- 10 productos pre-cargados
-
-Cada usuario solo ve datos de su tenant (verificado automáticamente).
-
----
-
-## 📂 Estructura Principal
-
-```
-minimarket/
-├── app/
-│   ├── Http/Controllers/ProductController.php
-│   ├── Models/Product.php, Category.php, Tenant.php
-│   ├── Policies/ProductPolicy.php
-│   └── Services/Media/MediaService.php
-├── resources/js/
-│   ├── pages/Products/Index|Create|Edit.vue
-│   ├── components/Button|FormField|ProductCard.vue
-│   ├── layouts/AppLayout.vue
-│   └── types/index.ts
-├── database/
-│   ├── migrations/
-│   └── seeders/DatabaseSeeder.php
-├── tests/
-│   └── Feature/ProductTest.php
-└── routes/web.php
-```
-
----
-
-## 🆘 Troubleshooting
-
-### "Class not found" en tests
-
-```bash
-composer dump-autoload
-php artisan test
-```
-
-### "VITE HMR" errors
-
-```bash
-rm -rf node_modules/.vite
-npm run dev
-```
-
-### Database errors
-
-```bash
-php artisan migrate:fresh --seed
-```
-
-### TypeScript errors
-
-```bash
-npm run types:check
-```
-
-### CSS no se carga
-
-```bash
+php artisan migrate --seed
+php artisan storage:link
+npm install
 npm run build
+```
+
+La configuración del archivo `.env` está descrita en [Configuración](docs/CONFIGURACION.md).
+El seeder carga tiendas, usuarios y datos de demostración.
+
+## Iniciar la aplicación
+
+Abre dos terminales desde la raíz del proyecto.
+
+Terminal 1:
+
+```powershell
 php artisan serve
 ```
 
----
+Terminal 2:
 
-## 📚 Documentación
+```powershell
+npm run dev
+```
 
-- **[ARCHITECTURE.md](./ARCHITECTURE.md)** - Decisiones técnicas
-- **[CONTRIBUTING.md](./CONTRIBUTING.md)** - Guía para desarrolladores
-- **[IMPLEMENTATION_PROGRESS.md](./IMPLEMENTATION_PROGRESS.md)** - Progreso detallado
-- **[PHASE_3_COMPLETE.md](./PHASE_3_COMPLETE.md)** - Fase 3 completada
+Terminal 3 (métricas locales de CPU, memoria y disco):
 
----
+```powershell
+php artisan pulse:check
+```
 
-## 🎯 Próximo Paso
+Visita `http://localhost:8000`.
+Un superadministrador puede abrir el panel en `http://localhost:8000/pulse`.
+El proceso `pulse:check` debe mantenerse bajo un supervisor en producción; no
+dejes una terminal manual como solución permanente.
 
-Después de verificar que todo funciona:
+## Cuentas locales de demostración
 
-1. Explorar el código en `resources/js/pages/Products/`
-2. Ver cómo se estructura un CRUD en Vue + Inertia
-3. Usar como patrón para agregar más módulos (Categorías, Clientes, etc)
+En una base de datos recién sembrada, las cuentas de demostración usan `password` como contraseña:
 
----
+| Rol                               | Correo                       |
+| --------------------------------- | ---------------------------- |
+| Superadministrador de plataforma  | `superadmin@minimarket.test` |
+| Administrador de tienda           | `admin@minimarket.test`      |
+| Cajero                            | `cajero@minimarket.test`     |
+| Administrador de tienda demo      | `demo@example.com`           |
+| Administrador de otra tienda demo | `another@example.com`        |
 
-**¿Listo?** → `npm run dev` + `composer run dev` → http://localhost:8000
+Estas credenciales son solo para desarrollo local; no las uses en producción.
+
+## Módulos implementados
+
+- Administración de tiendas y usuarios con permisos por rol.
+- Categorías, productos, proveedores, compras e inventario/kardex.
+- Punto de venta, ventas, caja y devoluciones.
+- Clientes asociados a ventas, consulta de DNI/RUC y emisión electrónica con Nubefact cuando se configura.
+- Dashboard y reportes con exportación CSV, Excel y PDF.
+
+Consulta la [guía funcional](docs/GUIA_LOGICA_SISTEMA.md) para reglas de negocio y permisos.
+
+## Comprobaciones disponibles
+
+```powershell
+php artisan test
+composer run lint:check
+npm run check
+npm run types:check
+npm run build
+```
+
+`phpunit.xml` configura las pruebas para MySQL y la base `minimarket_testing`; prepara una base de pruebas aislada antes de ejecutar `php artisan test`. No apuntes las pruebas a una base de producción. El proyecto no define un script `npm run test` ni incluye un runner de pruebas frontend.
+
+`npm run check` verifica el código; `npm run check:fix` aplica correcciones. Para PHP, `composer run lint:check` verifica formato y `composer run lint` lo corrige.
+
+## Comandos útiles
+
+```powershell
+php artisan route:list
+php artisan optimize:clear
+php artisan pulse:check --once
+php artisan pulse:restart
+npm run types:check
+```
+
+> `php artisan migrate:fresh --seed` elimina todas las tablas de la base configurada y las vuelve a crear. Úsalo solo cuando quieras borrar los datos locales.
+
+## Más documentación
+
+Abre el [índice de documentación](docs/README.md) para encontrar guías de configuración, operación, arquitectura, contribución e imágenes.

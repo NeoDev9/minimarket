@@ -2,7 +2,7 @@
 
 Documento funcional y técnico de la lógica actual: ventas, pagos, código de barras, inventario, compras, devoluciones, caja/arqueo, Nubefact y consulta DNI/RUC.
 
-> Última actualización: 27/11/2026
+> Última revisión: 01/12/2026. Para variables de entorno y servicios externos, consulta [Configuración del entorno](CONFIGURACION.md).
 
 ---
 
@@ -12,7 +12,7 @@ Documento funcional y técnico de la lógica actual: ventas, pagos, código de b
 - SaaS **multi-tienda**: cada tienda tiene sus propios productos, ventas, caja e inventario.
 - Roles:
     - `superadmin`: gestiona tiendas/plataforma.
-    - `admin`: catálogo, compras, inventario, reportes, usuarios, clientes.
+    - `admin`: ventas, catálogo, compras, inventario, reportes, usuarios, clientes y tienda.
     - `cajero`: POS, ventas, devoluciones y caja.
 
 ### Flujo general
@@ -36,7 +36,7 @@ flowchart LR
 
 - Login/registro, verificación, recuperación, passkeys y 2FA con **Laravel Fortify**.
 - Una **tienda** es el negocio (minimarket). Antes se llamaba `tenant`.
-- Todas las tablas de negocio tienen `tienda_id`.
+- Los datos operativos se aíslan por tienda mediante `tienda_id`, los modelos que aplican el trait `BelongsToTenant` y el middleware de tienda.
 - El modelo `Tienda` se expone al frontend como `tenant` en los props de autenticación.
 - Las rutas del **starter kit** se mantienen:
     - `/dashboard`
@@ -78,11 +78,7 @@ Los clientes **no se registran a mano**. Se crean automáticamente desde la vent
 
 ### Variables de entorno
 
-```env
-RENIEC_API_URL=https://dniruc.apisperu.com/api/v1
-RENIEC_API_TOKEN=TU_TOKEN
-RENIEC_API_TIMEOUT=10
-```
+La URL, el token y ambos tiempos de espera se configuran mediante `RENIEC_API_URL`, `RENIEC_API_TOKEN`, `RENIEC_API_CONNECT_TIMEOUT` y `RENIEC_API_TIMEOUT`. Consulta los valores predeterminados en [Configuración del entorno](CONFIGURACION.md).
 
 ### Flujo
 
@@ -343,6 +339,8 @@ flowchart TD
 - **Ventas por método de pago**.
 - Ventas del periodo.
 - Exportación CSV: `/reportes/export`.
+- Exportación Excel: `/reportes/export/excel`.
+- Exportación PDF: `/reportes/export/pdf`.
 
 ---
 
@@ -350,17 +348,7 @@ flowchart TD
 
 ### Configuración
 
-```env
-NUBEFACT_ENABLED=true
-NUBEFACT_RUTA=https://api.nubefact.com/api/v1/TU_RUTA
-NUBEFACT_TOKEN=TU_TOKEN
-NUBEFACT_SERIE_FACTURA=F001
-NUBEFACT_SERIE_BOLETA=B001
-NUBEFACT_IGV_PERCENTAGE=18
-NUBEFACT_BOLETA_DOCUMENT_FROM=700
-NUBEFACT_SEND_TO_CUSTOMER=false
-NUBEFACT_TIMEOUT=30
-```
+La integración se controla con `NUBEFACT_ENABLED` y las credenciales `NUBEFACT_RUTA` y `NUBEFACT_TOKEN`. Las series, tasas y tiempos configurables se detallan en [Configuración del entorno](CONFIGURACION.md); usa las credenciales de tu propia cuenta.
 
 ### Reglas
 
@@ -443,10 +431,10 @@ erDiagram
 
 | Ruta                   | Nombre                | Acceso          |
 | ---------------------- | --------------------- | --------------- |
-| `/punto-de-venta`      | `punto-venta.index`   | Admin/Cajero    |
-| `/caja`                | `caja.index`          | Admin/Cajero    |
+| `/punto-de-venta`      | `punto-venta.index`   | Solo cajero     |
+| `/caja`                | `caja.index`          | Admin/Cajero; abrir/cerrar solo cajero |
 | `/ventas`              | `ventas.index`        | Admin/Cajero    |
-| `/devoluciones`        | `devoluciones.index`  | Admin/Cajero    |
+| `/devoluciones`        | `devoluciones.index`  | Solo cajero     |
 | `/clientes`            | `clientes.index`      | Solo admin      |
 | `/productos`           | `productos.index`     | Solo admin      |
 | `/compras`             | `compras.index`       | Solo admin      |
@@ -457,7 +445,7 @@ erDiagram
 | `/usuarios`            | `usuarios.index`      | Solo admin      |
 | `/tiendas`             | `tiendas.index`       | Solo superadmin |
 | `/mi-tienda`           | `mi-tienda.edit`      | Admin           |
-| `/documento/consultar` | `documento.consultar` | Admin/Cajero    |
+| `/documento/consultar` | `documento.consultar` | Solo cajero     |
 
 ---
 
@@ -513,28 +501,30 @@ erDiagram
 
 ### Base de datos
 
-```bash
+```powershell
 php artisan migrate:fresh --seed
 ```
 
-> Esto borra y recrea la base con datos demo.
+> Esto borra y recrea todas las tablas de la base seleccionada. Úsalo solo en un entorno local desechable.
 
 ### Pruebas
 
-```bash
+```powershell
 php artisan test
 ```
 
+`phpunit.xml` configura MySQL y la base `minimarket_testing`; prepara una base de pruebas aislada antes de ejecutar la suite.
+
 ### Frontend
 
-```bash
+```powershell
 npm run build
 ```
 
 ### Estilo PHP
 
-```bash
-vendor/bin/pint
+```powershell
+composer run lint:check
 ```
 
 ### Usuarios demo

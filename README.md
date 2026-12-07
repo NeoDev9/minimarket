@@ -1,46 +1,29 @@
-# minimarket
+# SaaS Minimarket
 
-SaaS multi-tienda para la gestión de minimarkets en Perú: punto de venta, ventas,
-clientes, productos, compras, inventario/kardex, devoluciones, caja por cajero,
-reportes y comprobantes electrónicos con Nubefact.
+Aplicación multi-tienda para administrar minimarkets en Perú. Incluye catálogo,
+compras, punto de venta, caja, inventario, devoluciones, reportes y conexiones
+opcionales con Nubefact y apisperu.
 
-## Stack
+## Tecnologías
 
-- Laravel 13 + PHP 8.4
-- Inertia v3 + Vue 3 + TypeScript
-- Tailwind CSS 4
-- MySQL
-- Nubefact para boletas/facturas electrónicas
-- RENIEC/SUNAT vía apisperu para consulta de DNI/RUC
+- Laravel 13 y PHP 8.3+ dentro de la serie compatible con `^8.3` (`composer.json`).
+- Inertia 3, Vue 3.5 y TypeScript.
+- Tailwind CSS 4 y Vite Plus.
+- SQLite como base de datos predeterminada; la configuración también admite MySQL.
+- Laravel Pulse para observabilidad interna de aplicación y servidor.
+- Pest 5 para pruebas del backend.
 
-## Instalación
+## Empezar
 
-```bash
-composer install
-cp .env.example .env
-php artisan key:generate
+Consulta [Inicio rápido](QUICK_START.md) para instalar dependencias, preparar el
+entorno local e iniciar la aplicación. La configuración de servicios externos y
+almacenamiento está en [Configuración](docs/CONFIGURACION.md).
 
-# Configurar la base de datos en .env
-php artisan migrate --seed
-php artisan storage:link
-
-npm install
-npm run build
-php artisan serve
-```
-
-## Usuarios de demo
-
-| Rol        | Email                        | Contraseña |
-| ---------- | ---------------------------- | ---------- |
-| Superadmin | `superadmin@minimarket.test` | `password` |
-| Admin      | `admin@minimarket.test`      | `password` |
-| Cajero     | `cajero@minimarket.test`     | `password` |
+El panel de monitoreo está en `/pulse` y solo puede abrirlo un
+superadministrador. La ruta pública `/up` se conserva para que un servicio
+externo compruebe la disponibilidad.
 
 ## Documentación
 
-- [Guía de lógica del sistema](docs/GUIA_LOGICA_SISTEMA.md)
-- [Imágenes de productos](docs/IMAGENES_DE_PRODUCTOS.md)
-- [Prompts para 50 imágenes de productos](docs/PROMPTS_IMAGENES_50_PRODUCTOS.md)
-- [Arquitectura](ARCHITECTURE.md)
-- [Contribución](CONTRIBUTING.md)
+El [índice de documentación](docs/README.md) organiza las guías por tarea:
+inicio, configuración, operación, arquitectura y contribución.
