@@ -1,0 +1,87 @@
+services:
+    app:
+        build:
+            context: .
+            dockerfile: Dockerfile
+        image: sistema-colegio:latest
+        restart: unless-stopped
+        expose:
+            - "8080"
+        env_file:
+            - .env
+        environment:
+            AUTORUN_ENABLED: "true"
+            AUTORUN_LARAVEL_MIGRATION: "true"
+            AUTORUN_LARAVEL_STORAGE_LINK: "true"
+            AUTORUN_LARAVEL_CONFIG_CACHE: "true"
+            PHP_OPCACHE_ENABLE: "1"
+        depends_on:
+            db:
+                condition: service_healthy
+        volumes:
+            - laravel_storage:/var/www/html/storage/app
+        networks:
+            - dokploy-network
+
+    queue:
+        image: sistema-colegio:latest
+        pull_policy: never
+        command:
+            - php
+            - artisan
+            - queue:work
+            - --tries=3
+            - --sleep=3
+            - --timeout=90
+            - --max-time=3600
+        stop_signal: SIGTERM
+        stop_grace_period: 120s
+        restart: unless-stopped
+        depends_on:
+            app:
+                condition: service_healthy
+        env_file:
+            - .env
+        environment:
+            AUTORUN_ENABLED: "false"
+        healthcheck:
+            test: ["CMD", "healthcheck-queue"]
+            interval: 30s
+            timeout: 5s
+            retries: 3
+            start_period: 15s
+        volumes:
+            - laravel_storage:/var/www/html/storage/app
+        networks:
+            - dokploy-network
+
+    db:
+        image: mysql:8.4
+        restart: unless-stopped
+        environment:
+            MYSQL_DATABASE: ${DB_DATABASE}
+            MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+            MYSQL_USER: ${DB_USERNAME}
+            MYSQL_PASSWORD: ${DB_PASSWORD}
+        volumes:
+            - mysql_data:/var/lib/mysql
+        healthcheck:
+            test:
+                [
+                    "CMD-SHELL",
+                    "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent",
+                ]
+            interval: 10s
+            timeout: 5s
+            retries: 5
+            start_period: 30s
+        networks:
+            - dokploy-network
+
+networks:
+    dokploy-network:
+        external: true
+
+volumes:
+    laravel_storage:
+    mysql_data:

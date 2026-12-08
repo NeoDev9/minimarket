@@ -6,6 +6,7 @@
 
 - [Inicio rápido](../QUICK_START.md): instalación local, cuentas de demostración y comprobaciones disponibles.
 - [Configuración del entorno](CONFIGURACION.md): variables de `.env.example`, servicios externos y almacenamiento.
+- [Despliegue con Docker Compose](../QUICK_START.md#despliegue-con-docker-compose): imagen de producción, configuración MySQL y requisitos de Dokploy.
 
 ## Usar el sistema
 

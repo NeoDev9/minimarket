@@ -52,6 +52,46 @@ Un superadministrador puede abrir el panel en `http://localhost:8000/pulse`.
 El proceso `pulse:check` debe mantenerse bajo un supervisor en producción; no
 dejes una terminal manual como solución permanente.
 
+## Despliegue con Docker Compose
+
+El `Dockerfile` crea una imagen de producción con `serversideup/php:8.5-fpm-nginx-bookworm`.
+El Compose está preparado para Dokploy: espera la red externa `dokploy-network`,
+no publica puertos al host y deja que el proxy de Dokploy exponga `app` en el
+puerto interno `8080`.
+
+Antes del primer despliegue, prepara `.env` desde `.env.example`, genera un
+`APP_KEY`, configura `APP_URL`, establece `APP_ENV=production` y
+`APP_DEBUG=false`. Como Compose inicia MySQL 8.4, configura también estas
+variables con valores seguros:
+
+```dotenv
+DB_CONNECTION=mysql
+DB_HOST=db
+DB_PORT=3306
+DB_DATABASE=minimarket
+DB_USERNAME=minimarket
+DB_PASSWORD=<contraseña-segura>
+```
+
+Usa los mismos valores de base de datos en el entorno de Compose: MySQL recibe
+`DB_DATABASE`, `DB_USERNAME` y `DB_PASSWORD`; la aplicación los lee desde
+`.env`. No publiques `.env` ni incluyas secretos en el repositorio.
+
+En Dokploy, conecta el servicio a la red `dokploy-network` y ejecuta el
+despliegue mediante Compose. Para revisar los servicios:
+
+```powershell
+docker compose config --quiet
+docker compose up -d --build
+docker compose logs -f app queue
+```
+
+Al iniciar `app`, la imagen ejecuta las automatizaciones configuradas en el
+Compose: migraciones, enlace de almacenamiento y caché de configuración. El
+servicio `queue` espera a que `app` esté saludable y no ejecuta esas
+automatizaciones. Los volúmenes `mysql_data` y `laravel_storage` conservan la
+base de datos y los archivos subidos entre recreaciones de contenedores.
+
 ## Cuentas locales de demostración
 
 En una base de datos recién sembrada, las cuentas de demostración usan `password` como contraseña:
