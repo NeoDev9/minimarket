@@ -176,11 +176,18 @@ class SaleController extends Controller
     {
         $this->authorize('view', $sale);
 
-        $sale->load(['cliente', 'detalles.producto']);
+        $sale->load(['cliente', 'tienda', 'detalles.producto']);
 
         return Inertia::render('Sales/Show', [
             'sale' => [
                 'id' => $sale->id,
+                'store' => [
+                    'name' => $sale->tienda->nombre,
+                    'email' => $sale->tienda->email,
+                    'phone' => $sale->tienda->telefono,
+                    'address' => $sale->tienda->direccion,
+                    'logo_url' => $sale->tienda->logo_url,
+                ],
                 'invoice_number' => $sale->numero_comprobante,
                 ...$this->electronicData($sale),
                 'can_emit' => $nubefact->canEmit($sale),
@@ -222,6 +229,8 @@ class SaleController extends Controller
                         'id' => $item->producto->id,
                         'name' => $item->producto->nombre,
                         'sku' => $item->producto->sku,
+                        'image_url' => $item->producto->image_url,
+                        'thumbnail_url' => $item->producto->thumbnail_url,
                     ],
                     'quantity' => $item->cantidad,
                     'tax_affectation_type' => $item->tipo_afectacion_igv,

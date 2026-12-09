@@ -1,19 +1,18 @@
 <script setup lang="ts">
-import { usePage } from '@inertiajs/vue3';
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
-
-const name = usePage().props.name;
 </script>
 
 <template>
     <div
-        class="flex aspect-square size-8 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground"
+        class="flex h-12 min-w-12 shrink-0 items-center justify-center group-data-[collapsible=icon]:h-10 group-data-[collapsible=icon]:min-w-10"
     >
-        <AppLogoIcon class="size-5 fill-current text-white dark:text-black" />
-    </div>
-    <div class="ml-1 grid flex-1 text-left text-sm">
-        <span class="mb-0.5 truncate leading-tight font-semibold">{{
-            name
-        }}</span>
+        <AppLogoIcon
+            class="hidden size-8 object-contain group-data-[collapsible=icon]:block"
+        />
+        <img
+            src="/img/logo.png"
+            alt="Minimarket"
+            class="max-h-11 max-w-48 object-contain group-data-[collapsible=icon]:hidden"
+        />
     </div>
 </template>

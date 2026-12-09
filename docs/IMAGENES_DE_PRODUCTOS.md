@@ -37,3 +37,10 @@ Con `MEDIA_DISK=public` (valor predeterminado), los archivos locales se sirven
 desde `/storage/...`; crea el enlace con `php artisan storage:link`. `MEDIA_DISK`
 también puede configurarse como `s3`. Consulta [Configuración del entorno](CONFIGURACION.md)
 para más detalles.
+
+## Comprobantes impresos
+
+Las imágenes de productos se muestran en POS, catálogo y detalle de venta en
+pantalla, pero se ocultan al imprimir el comprobante. La impresión usa el nombre,
+SKU, cantidad, precio y total en una tabla compacta para que la lista continúe
+correctamente en varias páginas.

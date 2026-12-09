@@ -4,7 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Tienda;
 use App\Models\User;
-use Illuminate\Auth\Notifications\VerifyEmail;
+use App\Notifications\QueuedVerifyEmail;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
@@ -69,7 +69,7 @@ class UserManagementTest extends TestCase
         $this->assertSame(User::ROLE_CASHIER, $user->rol);
         $this->assertNull($user->email_verified_at);
         $this->assertTrue(Hash::check('secret123', $user->password));
-        Notification::assertSentTo($user, VerifyEmail::class);
+        Notification::assertSentTo($user, QueuedVerifyEmail::class);
     }
 
     public function test_no_permite_correo_duplicado(): void

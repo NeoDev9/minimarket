@@ -31,9 +31,8 @@
             }
         </style>
 
-        <link rel="icon" href="/favicon.ico" sizes="any">
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+        <link rel="icon" href="/img/icono.png" type="image/png">
+        <link rel="apple-touch-icon" href="/img/icono.png">
 
         {{-- Tipografías: Public Sans (texto), Barlow Condensed (títulos), IBM Plex Mono (números) --}}
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,7 +41,7 @@
 
         @vite(['resources/css/app.css', 'resources/js/app.ts', "resources/js/pages/{$page['component']}.vue"])
         <x-inertia::head>
-            <title>{{ config('app.name', 'Laravel') }}</title>
+            <title>{{ config('app.name', 'Minimarket') }}</title>
         </x-inertia::head>
     </head>
     <body class="font-sans antialiased">

@@ -143,6 +143,13 @@ export interface SaleItem {
 
 export interface Sale {
     id: number;
+    store: {
+        name: string;
+        email?: string | null;
+        phone?: string | null;
+        address?: string | null;
+        logo_url?: string | null;
+    };
     invoice_number: string | null;
     customer: Customer;
     customer_id: number;

@@ -4,6 +4,10 @@ Aplicación multi-tienda para administrar minimarkets en Perú. Incluye catálog
 compras, punto de venta, caja, inventario, devoluciones, reportes y conexiones
 opcionales con Nubefact y apisperu.
 
+Incluye verificación obligatoria de correo para las rutas operativas, notificaciones
+de verificación y recuperación procesadas por cola, y comprobantes de venta
+imprimibles en formato A4 con datos y logo de la tienda.
+
 ## Tecnologías
 
 - Laravel 13 y PHP 8.3+ dentro de la serie compatible con `^8.3` (`composer.json`).

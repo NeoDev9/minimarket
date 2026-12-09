@@ -34,7 +34,11 @@ flowchart LR
 
 ## 2. Autenticación y tiendas
 
-- Login/registro, verificación, recuperación, passkeys y 2FA con **Laravel Fortify**.
+- Login/registro, verificación obligatoria, recuperación, passkeys y 2FA con **Laravel Fortify**.
+- Los usuarios nuevos permanecen bloqueados en las rutas operativas hasta verificar
+  el correo. El perfil y la pantalla de verificación permiten reenviar el enlace.
+- Las notificaciones de verificación y recuperación se procesan mediante la cola
+  `database` y el worker `php artisan queue:work`.
 - Una **tienda** es el negocio (minimarket). Antes se llamaba `tenant`.
 - Los datos operativos se aíslan por tienda mediante `tienda_id`, los modelos que aplican el trait `BelongsToTenant` y el middleware de tienda.
 - El modelo `Tienda` se expone al frontend como `tenant` en los props de autenticación.
@@ -208,8 +212,17 @@ Reglas:
 
 - **Boleta** o **Factura** vía Nubefact.
 - También se puede vender **sin comprobante**.
+- Una venta sin comprobante genera un **recibo interno** imprimible; no se presenta
+  como documento electrónico ni muestra enlaces PDF/XML/CDR de SUNAT.
 - Factura: RUC + razón social.
 - Boleta: documento opcional.
+
+### Impresión
+
+Desde el detalle de la venta se puede imprimir un comprobante A4 con el logo y
+datos de la tienda, cliente, productos, impuestos, totales y forma de pago. La
+lista de productos continúa en varias páginas sin recortarse y no imprime las
+imágenes del catálogo.
 
 ```mermaid
 flowchart TD

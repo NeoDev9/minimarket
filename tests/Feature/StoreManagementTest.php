@@ -4,7 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Tienda;
 use App\Models\User;
-use Illuminate\Auth\Notifications\VerifyEmail;
+use App\Notifications\QueuedVerifyEmail;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
@@ -52,7 +52,7 @@ class StoreManagementTest extends TestCase
         $this->assertSame($store->id, $admin->tienda_id);
         $this->assertSame(User::ROLE_ADMIN, $admin->rol);
         $this->assertNull($admin->email_verified_at);
-        Notification::assertSentTo($admin, VerifyEmail::class);
+        Notification::assertSentTo($admin, QueuedVerifyEmail::class);
     }
 
     public function test_superadmin_ve_el_listado_de_tiendas(): void

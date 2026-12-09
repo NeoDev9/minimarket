@@ -23,7 +23,8 @@ npm run build
 ```
 
 La configuración del archivo `.env` está descrita en [Configuración](CONFIGURACION.md).
-El seeder carga tiendas, usuarios y datos de demostración.
+El seeder carga dos tiendas demo; cada una tiene un administrador y dos cajeros,
+además de su catálogo y datos de demostración.
 
 ## Iniciar la aplicación
 
@@ -73,6 +74,23 @@ DB_USERNAME=minimarket
 DB_PASSWORD=<contraseña-segura>
 ```
 
+Para correo real con Resend vía SMTP, configura también:
+
+```dotenv
+MAIL_MAILER=smtp
+MAIL_SCHEME=tls
+MAIL_HOST=smtp.resend.com
+MAIL_PORT=587
+MAIL_USERNAME=resend
+MAIL_PASSWORD=<api-key-de-resend>
+MAIL_FROM_ADDRESS=no-reply@tu-dominio-verificado.com
+MAIL_FROM_NAME="Minimarket"
+QUEUE_CONNECTION=database
+```
+
+El servicio `queue` del Compose ejecuta `php artisan queue:work` y procesa los
+correos de verificación y recuperación en segundo plano. No publiques la API key.
+
 Usa los mismos valores de base de datos en el entorno de Compose: MySQL recibe
 `DB_DATABASE`, `DB_USERNAME` y `DB_PASSWORD`; la aplicación los lee desde
 `.env`. No publiques `.env` ni incluyas secretos en el repositorio.
@@ -96,13 +114,15 @@ base de datos y los archivos subidos entre recreaciones de contenedores.
 
 En una base de datos recién sembrada, las cuentas de demostración usan `password` como contraseña:
 
-| Rol                               | Correo                       |
-| --------------------------------- | ---------------------------- |
-| Superadministrador de plataforma  | `superadmin@minimarket.test` |
-| Administrador de tienda           | `admin@minimarket.test`      |
-| Cajero                            | `cajero@minimarket.test`     |
-| Administrador de tienda demo      | `demo@example.com`           |
-| Administrador de otra tienda demo | `another@example.com`        |
+| Rol                              | Correo                                  |
+| -------------------------------- | --------------------------------------- |
+| Superadministrador de plataforma | `superadmin@minimarket.test`            |
+| Admin San José                   | `admin.sanjose@minimarket.test`         |
+| Cajero 1 San José                | `cajero1.sanjose@minimarket.test`       |
+| Cajero 2 San José                | `cajero2.sanjose@minimarket.test`       |
+| Admin Bodega Central             | `admin.bodegacentral@minimarket.test`   |
+| Cajero 1 Bodega Central          | `cajero1.bodegacentral@minimarket.test` |
+| Cajero 2 Bodega Central          | `cajero2.bodegacentral@minimarket.test` |
 
 Estas credenciales son solo para desarrollo local; no las uses en producción.
 
@@ -112,6 +132,8 @@ Estas credenciales son solo para desarrollo local; no las uses en producción.
 - Categorías, productos, proveedores, compras e inventario/kardex.
 - Punto de venta, ventas, caja y devoluciones.
 - Clientes asociados a ventas, consulta de DNI/RUC y emisión electrónica con Nubefact cuando se configura.
+- Verificación obligatoria de correo y recuperación de contraseña con notificaciones en cola.
+- Impresión profesional A4 del detalle de venta; el logo puede configurarse en la tienda o colocarse como respaldo en `public/img/logo.png`.
 - Dashboard y reportes con exportación CSV, Excel y PDF.
 
 Consulta la [guía funcional](GUIA_LOGICA_SISTEMA.md) para reglas de negocio y permisos.

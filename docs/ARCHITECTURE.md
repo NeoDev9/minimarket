@@ -68,6 +68,8 @@ app/
 ├── Concerns/             # Traits compartidos, incluido el aislamiento por tienda
 ├── Http/                 # Controladores, middleware y Form Requests
 ├── Models/               # Tienda, Producto, Venta y entidades relacionadas
+├── Notifications/        # Notificaciones de correo encoladas
+├── Jobs/                 # Trabajos de emisión y operaciones diferidas
 ├── Policies/             # Autorización por modelo donde corresponde
 └── Services/             # Caja, inventario, documentos, medios, Pulse y Nubefact
 resources/js/
@@ -84,6 +86,17 @@ tests/                    # Pruebas Feature y Unit con Pest
 ## Almacenamiento y servicios externos
 
 `App\Services\Media\MediaService` lee `MEDIA_DISK`, cuyo valor predeterminado es `public`; también puede usarse el disco `s3` configurado en `config/filesystems.php`. `FILESYSTEM_DISK` es el disco general de Laravel y no sustituye a `MEDIA_DISK` para imágenes. Las variables de Nubefact y apisperu se agrupan en `config/nubefact.php` y `config/services.php`; consulta [Configuración del entorno](CONFIGURACION.md).
+
+La verificación y recuperación de contraseña usan notificaciones propias que
+implementan `ShouldQueue`. El servicio `queue` de Docker ejecuta el worker de
+Laravel sobre la conexión `database`. La emisión de facturas y boletas permanece
+síncrona para confirmar la respuesta de Nubefact durante la venta presencial;
+las notas de crédito sí usan jobs en cola.
+
+El detalle de venta expone los datos de la tienda y las URLs de logo para generar
+un comprobante imprimible A4. El diseño de impresión usa filas y tablas compactas,
+repite el encabezado de productos en páginas adicionales y oculta las imágenes
+de productos.
 
 ## Verificación
 

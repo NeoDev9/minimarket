@@ -22,6 +22,34 @@ Al ejecutar pruebas, `phpunit.xml` selecciona MySQL y la base `minimarket_testin
 
 La plantilla configura `SESSION_DRIVER=database`, `CACHE_STORE=database` y `QUEUE_CONNECTION=database`. El correo se registra con `MAIL_MAILER=log` en local; las credenciales SMTP deben configurarse si se requiere enviar correo real. `BROADCAST_CONNECTION`, `LOG_CHANNEL` y `LOG_LEVEL` controlan difusión y registros de Laravel.
 
+### Correo y colas
+
+Los usuarios nuevos deben verificar su correo antes de acceder a los módulos
+operativos. Las notificaciones de verificación y recuperación implementan
+`ShouldQueue`, por lo que el worker debe permanecer activo:
+
+```bash
+php artisan queue:work
+```
+
+Para producción, Resend puede usarse mediante SMTP:
+
+```dotenv
+MAIL_MAILER=smtp
+MAIL_SCHEME=tls
+MAIL_HOST=smtp.resend.com
+MAIL_PORT=587
+MAIL_USERNAME=resend
+MAIL_PASSWORD=<api-key-de-resend>
+MAIL_FROM_ADDRESS=no-reply@dominio-verificado.com
+MAIL_FROM_NAME="Minimarket"
+QUEUE_CONNECTION=database
+```
+
+El dominio remitente debe estar verificado en Resend. No guardes la API key en
+Git ni en documentación pública. Después de cambiar variables con configuración
+cacheada, ejecuta `php artisan optimize:clear` y reinicia o redeploya `app` y `queue`.
+
 ## Archivos e imágenes
 
 | Variable                   | Uso y valor predeterminado                                                                                                                                                                            |
@@ -33,6 +61,10 @@ La plantilla configura `SESSION_DRIVER=database`, `CACHE_STORE=database` y `QUEU
 | `MEDIA_THUMBNAIL_SIZE`     | Valor declarado en la configuración, pero el controlador de producto no lo pasa al servicio; las miniaturas usan el valor predeterminado de `400` píxeles de `MediaService`.                          |
 
 `MediaService` lee `MEDIA_DISK`, por lo que cambiar solo `FILESYSTEM_DISK` no cambia el disco de imágenes. Con `MEDIA_DISK=public`, ejecuta `php artisan storage:link` para servir archivos desde `/storage`. Las imágenes deben medir entre 200×200 y 4000×4000 píxeles; el formato cuadrado se recomienda porque el catálogo las muestra en un marco 1:1.
+
+El comprobante impreso usa el logo configurado en la tienda. Si no existe, busca
+un logo de respaldo en `public/img/logo.png`; esa imagen se muestra en el
+encabezado del comprobante A4. Las imágenes de productos no se imprimen.
 
 Para usar S3, configura `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION`, `AWS_BUCKET` y, si corresponde, `AWS_URL`, `AWS_ENDPOINT` o `AWS_USE_PATH_STYLE_ENDPOINT`. Los tres valores `AWS_CLOUDFRONT_*` comentados en la plantilla no tienen una integración activa en la configuración de la aplicación.
 
