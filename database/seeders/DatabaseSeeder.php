@@ -37,9 +37,9 @@ class DatabaseSeeder extends Seeder
         );
 
         $this->seedUsers($tienda, [
-            'demo@example.com' => ['Demo User', User::ROLE_ADMIN],
-            'admin@minimarket.test' => ['Administrador del Sistema', User::ROLE_ADMIN],
-            'cajero@minimarket.test' => ['Carlos Cajero', User::ROLE_CASHIER],
+            'admin.sanjose@minimarket.test' => ['Admin San José', User::ROLE_ADMIN],
+            'cajero1.sanjose@minimarket.test' => ['Cajero 1 San José', User::ROLE_CASHIER],
+            'cajero2.sanjose@minimarket.test' => ['Cajero 2 San José', User::ROLE_CASHIER],
         ]);
 
         $this->seedStoreData($tienda);
@@ -55,7 +55,9 @@ class DatabaseSeeder extends Seeder
         );
 
         $this->seedUsers($tienda2, [
-            'another@example.com' => ['Another User', User::ROLE_ADMIN],
+            'admin.bodegacentral@minimarket.test' => ['Admin Bodega Central', User::ROLE_ADMIN],
+            'cajero1.bodegacentral@minimarket.test' => ['Cajero 1 Bodega Central', User::ROLE_CASHIER],
+            'cajero2.bodegacentral@minimarket.test' => ['Cajero 2 Bodega Central', User::ROLE_CASHIER],
         ]);
 
         $this->seedStoreData($tienda2);
@@ -63,7 +65,7 @@ class DatabaseSeeder extends Seeder
         $this->call(ProductoImagenesSeeder::class);
 
         $this->command?->info(
-            'Usuarios demo: superadmin@minimarket.test, admin@minimarket.test, cajero@minimarket.test, demo@example.com, another@example.com (contraseña: password).'
+            'Usuarios demo (contraseña: password): superadmin@minimarket.test, admin.sanjose@minimarket.test, cajero1.sanjose@minimarket.test, cajero2.sanjose@minimarket.test, admin.bodegacentral@minimarket.test, cajero1.bodegacentral@minimarket.test, cajero2.bodegacentral@minimarket.test.'
         );
     }
 

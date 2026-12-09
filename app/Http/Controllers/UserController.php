@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\UserRequest;
 use App\Models\User;
+use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
@@ -51,14 +52,15 @@ class UserController extends Controller
             $this->ensureCashierLimit();
         }
 
-        User::create([
+        $user = User::create([
             'name' => $data['name'],
             'email' => $data['email'],
             'password' => $data['password'],
             'rol' => $data['role'],
             'tienda_id' => auth()->user()->tienda_id,
-            'email_verified_at' => now(),
         ]);
+
+        event(new Registered($user));
 
         return redirect()
             ->route('usuarios.index')

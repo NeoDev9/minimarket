@@ -4,8 +4,10 @@ namespace Tests\Feature;
 
 use App\Models\Tienda;
 use App\Models\User;
+use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 class UserManagementTest extends TestCase
@@ -50,6 +52,8 @@ class UserManagementTest extends TestCase
 
     public function test_admin_puede_crear_un_cajero(): void
     {
+        Notification::fake();
+
         $response = $this->actingAs($this->admin)->post('/usuarios', [
             'name' => 'Carlos Cajero',
             'email' => 'carlos@example.com',
@@ -63,8 +67,9 @@ class UserManagementTest extends TestCase
         $user = User::where('email', 'carlos@example.com')->firstOrFail();
         $this->assertSame($this->tenant->id, $user->tienda_id);
         $this->assertSame(User::ROLE_CASHIER, $user->rol);
-        $this->assertNotNull($user->email_verified_at);
+        $this->assertNull($user->email_verified_at);
         $this->assertTrue(Hash::check('secret123', $user->password));
+        Notification::assertSentTo($user, VerifyEmail::class);
     }
 
     public function test_no_permite_correo_duplicado(): void

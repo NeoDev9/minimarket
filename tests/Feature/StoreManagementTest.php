@@ -4,7 +4,9 @@ namespace Tests\Feature;
 
 use App\Models\Tienda;
 use App\Models\User;
+use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 class StoreManagementTest extends TestCase
@@ -36,6 +38,8 @@ class StoreManagementTest extends TestCase
 
     public function test_superadmin_crea_una_tienda_con_su_administrador(): void
     {
+        Notification::fake();
+
         $response = $this->actingAs($this->superAdmin())
             ->post('/tiendas', $this->storePayload());
 
@@ -47,6 +51,8 @@ class StoreManagementTest extends TestCase
         $admin = User::where('email', 'admin.nuevo@tienda.test')->firstOrFail();
         $this->assertSame($store->id, $admin->tienda_id);
         $this->assertSame(User::ROLE_ADMIN, $admin->rol);
+        $this->assertNull($admin->email_verified_at);
+        Notification::assertSentTo($admin, VerifyEmail::class);
     }
 
     public function test_superadmin_ve_el_listado_de_tiendas(): void

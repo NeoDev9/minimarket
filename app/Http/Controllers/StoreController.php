@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreRequest;
 use App\Models\Tienda;
 use App\Models\User;
+use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
@@ -52,7 +53,7 @@ class StoreController extends Controller
     {
         $data = $request->validated();
 
-        DB::transaction(function () use ($data) {
+        $admin = DB::transaction(function () use ($data): User {
             $tienda = Tienda::create([
                 'nombre' => $data['name'],
                 'email' => $data['email'],
@@ -62,15 +63,16 @@ class StoreController extends Controller
                 'max_cajeros' => $data['max_cashiers'],
             ]);
 
-            User::create([
+            return User::create([
                 'tienda_id' => $tienda->id,
                 'name' => $data['admin_name'],
                 'email' => $data['admin_email'],
                 'password' => $data['admin_password'],
                 'rol' => User::ROLE_ADMIN,
-                'email_verified_at' => now(),
             ]);
         });
+
+        event(new Registered($admin));
 
         return redirect()
             ->route('tiendas.index')
