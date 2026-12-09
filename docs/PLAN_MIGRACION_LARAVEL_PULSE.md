@@ -553,15 +553,15 @@ La migración solo puede marcarse terminada cuando se cumplan todos estos puntos
 
 ## Registro de decisiones
 
-| ID    | Fecha      | Decisión                                                               | Motivo                                                                   | Estado                                           |
-| ----- | ---------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------ |
-| D-001 | 2026-12-01 | Sustituir totalmente OpenTelemetry/Prometheus por Pulse                | Menos infraestructura y mantenimiento para el estado actual del proyecto | Confirmada por el usuario                        |
-| D-002 | 2026-12-01 | Mantener una fase de convivencia antes de eliminar el sistema anterior | Permite validar Pulse sin perder observabilidad recuperable              | Aprobada como estrategia del plan                |
-| D-003 | 2026-12-01 | Reemplazar p95 por duración promedio y máxima                          | Pulse agrega `avg` y `max`, pero no p95 simple                           | Asumida; cambiar solo con aprobación del usuario |
-| D-004 | 2026-12-01 | Mantener `/up` y añadir monitoreo externo                              | Pulse no puede avisar cuando la aplicación completa está caída           | Pendiente elegir proveedor                       |
-| D-005 | 2026-12-01 | Mantener `/up` como liveness simple                                    | La salud de Pulse no debe hacer caer el endpoint de disponibilidad       | Confirmada en la implementación                  |
-| D-006 | 2026-12-01 | Desactivar actividad por usuario y agrupar salidas por host            | Evita almacenar nombres, correos, DNI y tokens en Pulse                  | Confirmada en configuración y pruebas            |
-| D-007 | 2026-12-01 | Autorizar solo `Collection`, `CarbonImmutable` y `stdClass` en caché    | Pulse serializa esas clases; Laravel 13 las bloquea por defecto           | Confirmada en configuración y prueba de regresión |
+| ID    | Fecha      | Decisión                                                               | Motivo                                                                   | Estado                                            |
+| ----- | ---------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------- |
+| D-001 | 2026-12-01 | Sustituir totalmente OpenTelemetry/Prometheus por Pulse                | Menos infraestructura y mantenimiento para el estado actual del proyecto | Confirmada por el usuario                         |
+| D-002 | 2026-12-01 | Mantener una fase de convivencia antes de eliminar el sistema anterior | Permite validar Pulse sin perder observabilidad recuperable              | Aprobada como estrategia del plan                 |
+| D-003 | 2026-12-01 | Reemplazar p95 por duración promedio y máxima                          | Pulse agrega `avg` y `max`, pero no p95 simple                           | Asumida; cambiar solo con aprobación del usuario  |
+| D-004 | 2026-12-01 | Mantener `/up` y añadir monitoreo externo                              | Pulse no puede avisar cuando la aplicación completa está caída           | Pendiente elegir proveedor                        |
+| D-005 | 2026-12-01 | Mantener `/up` como liveness simple                                    | La salud de Pulse no debe hacer caer el endpoint de disponibilidad       | Confirmada en la implementación                   |
+| D-006 | 2026-12-01 | Desactivar actividad por usuario y agrupar salidas por host            | Evita almacenar nombres, correos, DNI y tokens en Pulse                  | Confirmada en configuración y pruebas             |
+| D-007 | 2026-12-01 | Autorizar solo `Collection`, `CarbonImmutable` y `stdClass` en caché   | Pulse serializa esas clases; Laravel 13 las bloquea por defecto          | Confirmada en configuración y prueba de regresión |
 
 ## Bloqueos y preguntas abiertas
 

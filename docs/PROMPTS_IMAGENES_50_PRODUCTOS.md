@@ -6,19 +6,19 @@ son recomendaciones y no sustituyen las reglas de carga del formulario.
 
 ## Especificación de la imagen
 
-| Campo              | Valor |
-| ------------------ | --- |
-| Proporción         | **1:1 cuadrada**, para coincidir con `ProductCard.vue`. |
-| Generar a          | **1024 × 1024 px**. |
-| Guardar/exportar a | **800 × 800 px**, como recomendación. |
-| Formato final      | **WEBP** (calidad 80–85); el formulario también acepta JPG, JPEG y PNG. |
-| Dimensiones válidas | De **200 × 200** a **4000 × 4000 px**. |
-| Peso máximo        | **4 MB**. |
-| Fondo              | Blanco o transparente. |
-| Producto           | Centrado, entero, ocupando ~80 % del cuadro. |
-| Iluminación        | Estudio suave, sombra sutil. |
-| Ángulo             | Frontal, mismo ángulo para todos. |
-| Extras             | Sin manos, personas, texto superpuesto ni marca de agua. |
+| Campo               | Valor                                                                   |
+| ------------------- | ----------------------------------------------------------------------- |
+| Proporción          | **1:1 cuadrada**, para coincidir con `ProductCard.vue`.                 |
+| Generar a           | **1024 × 1024 px**.                                                     |
+| Guardar/exportar a  | **800 × 800 px**, como recomendación.                                   |
+| Formato final       | **WEBP** (calidad 80–85); el formulario también acepta JPG, JPEG y PNG. |
+| Dimensiones válidas | De **200 × 200** a **4000 × 4000 px**.                                  |
+| Peso máximo         | **4 MB**.                                                               |
+| Fondo               | Blanco o transparente.                                                  |
+| Producto            | Centrado, entero, ocupando ~80 % del cuadro.                            |
+| Iluminación         | Estudio suave, sombra sutil.                                            |
+| Ángulo              | Frontal, mismo ángulo para todos.                                       |
+| Extras              | Sin manos, personas, texto superpuesto ni marca de agua.                |
 
 La miniatura se genera con un máximo predeterminado de **400 px** por lado.
 `MEDIA_THUMBNAIL_SIZE` está declarado en la configuración, pero el flujo actual

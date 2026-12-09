@@ -429,23 +429,23 @@ erDiagram
 
 ## 13. Rutas principales
 
-| Ruta                   | Nombre                | Acceso          |
-| ---------------------- | --------------------- | --------------- |
-| `/punto-de-venta`      | `punto-venta.index`   | Solo cajero     |
+| Ruta                   | Nombre                | Acceso                                 |
+| ---------------------- | --------------------- | -------------------------------------- |
+| `/punto-de-venta`      | `punto-venta.index`   | Solo cajero                            |
 | `/caja`                | `caja.index`          | Admin/Cajero; abrir/cerrar solo cajero |
-| `/ventas`              | `ventas.index`        | Admin/Cajero    |
-| `/devoluciones`        | `devoluciones.index`  | Solo cajero     |
-| `/clientes`            | `clientes.index`      | Solo admin      |
-| `/productos`           | `productos.index`     | Solo admin      |
-| `/compras`             | `compras.index`       | Solo admin      |
-| `/inventario`          | `inventario.index`    | Solo admin      |
-| `/categorias`          | `categorias.index`    | Solo admin      |
-| `/proveedores`         | `proveedores.index`   | Solo admin      |
-| `/reportes`            | `reportes.index`      | Solo admin      |
-| `/usuarios`            | `usuarios.index`      | Solo admin      |
-| `/tiendas`             | `tiendas.index`       | Solo superadmin |
-| `/mi-tienda`           | `mi-tienda.edit`      | Admin           |
-| `/documento/consultar` | `documento.consultar` | Solo cajero     |
+| `/ventas`              | `ventas.index`        | Admin/Cajero                           |
+| `/devoluciones`        | `devoluciones.index`  | Solo cajero                            |
+| `/clientes`            | `clientes.index`      | Solo admin                             |
+| `/productos`           | `productos.index`     | Solo admin                             |
+| `/compras`             | `compras.index`       | Solo admin                             |
+| `/inventario`          | `inventario.index`    | Solo admin                             |
+| `/categorias`          | `categorias.index`    | Solo admin                             |
+| `/proveedores`         | `proveedores.index`   | Solo admin                             |
+| `/reportes`            | `reportes.index`      | Solo admin                             |
+| `/usuarios`            | `usuarios.index`      | Solo admin                             |
+| `/tiendas`             | `tiendas.index`       | Solo superadmin                        |
+| `/mi-tienda`           | `mi-tienda.edit`      | Admin                                  |
+| `/documento/consultar` | `documento.consultar` | Solo cajero                            |
 
 ---
 

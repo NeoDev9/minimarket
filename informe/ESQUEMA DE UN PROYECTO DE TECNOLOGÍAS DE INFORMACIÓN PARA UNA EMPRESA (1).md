@@ -1,370 +1,369 @@
-# **ESQUEMA DE UN PROYECTO DE TECNOLOGÍAS DE INFORMACIÓN PARA UNA EMPRESA (ENFOQUE PMI)** 
+# **ESQUEMA DE UN PROYECTO DE TECNOLOGÍAS DE INFORMACIÓN PARA UNA EMPRESA (ENFOQUE PMI)**
 
-# **CAPÍTULO I. RESUMEN EJECUTIVO** 
+# **CAPÍTULO I. RESUMEN EJECUTIVO**
 
-# **1.1 Descripción del proyecto** 
+# **1.1 Descripción del proyecto**
 
-# **1.2 Problema u oportunidad de negocio** 
+# **1.2 Problema u oportunidad de negocio**
 
-# **1.3 Objetivos estratégicos** 
+# **1.3 Objetivos estratégicos**
 
-# **1.4 Beneficios esperados** 
+# **1.4 Beneficios esperados**
 
-# **1.5 Alcance general** 
+# **1.5 Alcance general**
 
-# **1.6 Inversión estimada** 
+# **1.6 Inversión estimada**
 
-# **1.7 Indicadores de éxito** 
+# **1.7 Indicadores de éxito**
 
-# **CAPÍTULO II. ANÁLISIS ORGANIZACIONAL** 
+# **CAPÍTULO II. ANÁLISIS ORGANIZACIONAL**
 
-# **2.1 Información de la empresa** 
+# **2.1 Información de la empresa**
 
-- Giro del negocio 
+- Giro del negocio
 
-- Misión 
+- Misión
 
-- Visión 
+- Visión
 
-- Organigrama 
+- Organigrama
 
-- Procesos principales 
+- Procesos principales
 
-# **2.2 Diagnóstico de la situación actual (AS-IS)** 
+# **2.2 Diagnóstico de la situación actual (AS-IS)**
 
-- Infraestructura tecnológica 
+- Infraestructura tecnológica
 
-- Sistemas existentes 
+- Sistemas existentes
 
-- Problemas identificados 
+- Problemas identificados
 
-- Análisis FODA tecnológico 
+- Análisis FODA tecnológico
 
-# **2.3 Necesidades del negocio** 
+# **2.3 Necesidades del negocio**
 
-- Necesidades operativas 
+- Necesidades operativas
 
-- Necesidades estratégicas 
+- Necesidades estratégicas
 
-- Oportunidades de mejora 
+- Oportunidades de mejora
 
-# **CAPÍTULO III. FORMULACIÓN DEL PROYECTO** 
+# **CAPÍTULO III. FORMULACIÓN DEL PROYECTO**
 
-# **3.1 Justificación** 
+# **3.1 Justificación**
 
-- Técnica 
+- Técnica
 
-- Económica 
+- Económica
 
-- Operativa 
+- Operativa
 
-- Estratégica 
+- Estratégica
 
-- Legal 
+- Legal
 
-# **3.2 Objetivos** 
+# **3.2 Objetivos**
 
-# **Objetivo General** 
+# **Objetivo General**
 
-# **Objetivos Específicos** 
+# **Objetivos Específicos**
 
-# **3.3 Alcance** 
+# **3.3 Alcance**
 
-# **Incluye** 
+# **Incluye**
 
-# **No incluye** 
+# **No incluye**
 
-# **3.4 Restricciones** 
+# **3.4 Restricciones**
 
-# **3.5 Supuestos** 
+# **3.5 Supuestos**
 
-# **CAPÍTULO IV. GESTIÓN DEL PROYECTO (PMI)** 
+# **CAPÍTULO IV. GESTIÓN DEL PROYECTO (PMI)**
 
-# **4.1 Acta de Constitución del Proyecto** 
+# **4.1 Acta de Constitución del Proyecto**
 
-- Patrocinador 
+- Patrocinador
 
-- Director del Proyecto 
+- Director del Proyecto
 
-- Objetivos 
+- Objetivos
 
-- Presupuesto preliminar 
+- Presupuesto preliminar
 
-- Cronograma preliminar 
+- Cronograma preliminar
 
-- Riesgos iniciales 
+- Riesgos iniciales
 
-# **4.2 Gestión de Stakeholders** 
+# **4.2 Gestión de Stakeholders**
 
-- Identificación 
+- Identificación
 
-- Registro 
+- Registro
 
-- Matriz Poder–Interés 
+- Matriz Poder–Interés
 
-- Estrategias de comunicación 
+- Estrategias de comunicación
 
-# **4.3 Plan para la Dirección del Proyecto** 
+# **4.3 Plan para la Dirección del Proyecto**
 
-# **Gestión del Alcance** 
+# **Gestión del Alcance**
 
-- Requerimientos 
+- Requerimientos
 
-- Entregables 
+- Entregables
 
-- EDT (WBS) 
+- EDT (WBS)
 
-# **Gestión del Cronograma** 
+# **Gestión del Cronograma**
 
-- Actividades 
+- Actividades
 
-- Hitos 
+- Hitos
 
-- Ruta crítica 
+- Ruta crítica
 
-- Diagrama de Gantt 
+- Diagrama de Gantt
 
-# **Gestión de Costos** 
+# **Gestión de Costos**
 
-- Presupuesto 
+- Presupuesto
 
-- Línea base 
+- Línea base
 
-- Reserva para contingencias 
+- Reserva para contingencias
 
-# **Gestión de Calidad** 
+# **Gestión de Calidad**
 
-- Estándares 
+- Estándares
 
-- Indicadores 
+- Indicadores
 
-- Auditorías 
+- Auditorías
 
-- Plan de pruebas 
+- Plan de pruebas
 
-# **Gestión de Recursos** 
+# **Gestión de Recursos**
 
-- Equipo del proyecto 
+- Equipo del proyecto
 
-- Roles 
+- Roles
 
-- Matriz RACI 
+- Matriz RACI
 
-# **Gestión de Comunicaciones** 
+# **Gestión de Comunicaciones**
 
-- Comité de proyecto 
+- Comité de proyecto
 
-- Informes 
+- Informes
 
-- Reuniones 
+- Reuniones
 
-- Dashboard 
+- Dashboard
 
-# **Gestión de Riesgos** 
+# **Gestión de Riesgos**
 
-- Registro de riesgos 
+- Registro de riesgos
 
-- Matriz Probabilidad–Impacto 
+- Matriz Probabilidad–Impacto
 
-- Planes de respuesta 
+- Planes de respuesta
 
-# **Gestión de Adquisiciones** 
+# **Gestión de Adquisiciones**
 
-- Hardware 
+- Hardware
 
-- Software 
+- Software
 
-- Servicios 
+- Servicios
 
-- Contratos 
+- Contratos
 
-# **Gestión de Cambios** 
+# **Gestión de Cambios**
 
-- Solicitudes 
+- Solicitudes
 
-- Evaluación 
+- Evaluación
 
-- Aprobación 
+- Aprobación
 
-- Implementación 
+- Implementación
 
-# **CAPÍTULO V. ANÁLISIS DE REQUERIMIENTOS** 
+# **CAPÍTULO V. ANÁLISIS DE REQUERIMIENTOS**
 
-# **5.1 Procesos actuales** 
+# **5.1 Procesos actuales**
 
-# **5.2 Procesos propuestos (TO-BE)** 
+# **5.2 Procesos propuestos (TO-BE)**
 
-# **5.3 Requerimientos funcionales** 
+# **5.3 Requerimientos funcionales**
 
-# **5.4 Requerimientos no funcionales** 
+# **5.4 Requerimientos no funcionales**
 
-# **5.5 Reglas de negocio** 
+# **5.5 Reglas de negocio**
 
-# **5.6 Casos de uso o historias de usuario** 
+# **5.6 Casos de uso o historias de usuario**
 
-# **5.7 Matriz de trazabilidad de requisitos** 
+# **5.7 Matriz de trazabilidad de requisitos**
 
-# **CAPÍTULO VI. DISEÑO DE LA SOLUCIÓN** 
+# **CAPÍTULO VI. DISEÑO DE LA SOLUCIÓN**
 
-# **6.1 Arquitectura tecnológica** 
+# **6.1 Arquitectura tecnológica**
 
-- Infraestructura 
+- Infraestructura
 
-- Redes 
+- Redes
 
-- Servidores 
+- Servidores
 
-- Nube 
+- Nube
 
-- Seguridad 
+- Seguridad
 
-# **6.2 Arquitectura del sistema** 
+# **6.2 Arquitectura del sistema**
 
-- Cliente–Servidor 
+- Cliente–Servidor
 
-- Web 
+- Web
 
-- Microservicios 
+- Microservicios
 
-- APIs 
+- APIs
 
-# **6.3 Diseño de base de datos** 
+# **6.3 Diseño de base de datos**
 
-- Modelo conceptual 
+- Modelo conceptual
 
-- Modelo lógico 
+- Modelo lógico
 
-- Modelo físico 
+- Modelo físico
 
-# **6.4 Diseño UML** 
+# **6.4 Diseño UML**
 
-- Casos de uso 
+- Casos de uso
 
-- Clases 
+- Clases
 
-- Secuencia 
+- Secuencia
 
-- Actividad 
+- Actividad
 
-- Componentes 
+- Componentes
 
-- Despliegue 
+- Despliegue
 
-# **6.5 Diseño de interfaces** 
+# **6.5 Diseño de interfaces**
 
-- Wireframes 
+- Wireframes
 
-- Mockups 
+- Mockups
 
-- UX/UI 
+- UX/UI
 
-# **CAPÍTULO VII. IMPLEMENTACIÓN DE LA SOLUCIÓN** 
+# **CAPÍTULO VII. IMPLEMENTACIÓN DE LA SOLUCIÓN**
 
-# **7.1 Preparación del ambiente** 
+# **7.1 Preparación del ambiente**
 
-- Desarrollo 
+- Desarrollo
 
-- Pruebas 
+- Pruebas
 
-- Producción 
+- Producción
 
-# **7.2 Configuración de infraestructura** 
+# **7.2 Configuración de infraestructura**
 
-# **7.3 Desarrollo o parametrización** 
+# **7.3 Desarrollo o parametrización**
 
-# **7.4 Integración con otros sistemas** 
+# **7.4 Integración con otros sistemas**
 
-# **7.5 Migración de datos** 
+# **7.5 Migración de datos**
 
-# **7.6 Pruebas** 
+# **7.6 Pruebas**
 
-- Unitarias 
+- Unitarias
 
-- Integración 
+- Integración
 
-- Funcionales 
+- Funcionales
 
-- Rendimiento 
+- Rendimiento
 
-- Seguridad 
+- Seguridad
 
-- Aceptación del usuario (UAT) 
+- Aceptación del usuario (UAT)
 
-# **CAPÍTULO VIII. GESTIÓN DEL CAMBIO ORGANIZACIONAL** 
+# **CAPÍTULO VIII. GESTIÓN DEL CAMBIO ORGANIZACIONAL**
 
-# **8.1 Estrategia de gestión del cambio** 
+# **8.1 Estrategia de gestión del cambio**
 
-# **8.2 Capacitación** 
+# **8.2 Capacitación**
 
-- Usuarios finales 
+- Usuarios finales
 
-- Administradores 
+- Administradores
 
-- Personal de soporte 
+- Personal de soporte
 
-# **8.3 Gestión de la resistencia al cambio** 
+# **8.3 Gestión de la resistencia al cambio**
 
-# **8.4 Plan de comunicación** 
+# **8.4 Plan de comunicación**
 
-# **CAPÍTULO IX. PUESTA EN PRODUCCIÓN** 
+# **CAPÍTULO IX. PUESTA EN PRODUCCIÓN**
 
-# **9.1 Plan de despliegue** 
+# **9.1 Plan de despliegue**
 
-# **9.2 Plan de contingencia** 
+# **9.2 Plan de contingencia**
 
-# **9.3 Plan de reversión** 
+# **9.3 Plan de reversión**
 
-# **9.4 Monitoreo inicial** 
+# **9.4 Monitoreo inicial**
 
-# **9.5 Mesa de ayuda** 
+# **9.5 Mesa de ayuda**
 
-# **CAPÍTULO X. MONITOREO Y CONTROL** 
+# **CAPÍTULO X. MONITOREO Y CONTROL**
 
-# **10.1 Seguimiento del cronograma** 
+# **10.1 Seguimiento del cronograma**
 
-# **10.2 Control de costos** 
+# **10.2 Control de costos**
 
-# **10.3 Control del alcance** 
+# **10.3 Control del alcance**
 
-# **10.4 Control de calidad** 
+# **10.4 Control de calidad**
 
-# **10.5 Seguimiento de riesgos** 
+# **10.5 Seguimiento de riesgos**
 
-# **10.6 Gestión de incidencias** 
+# **10.6 Gestión de incidencias**
 
-# **10.7 Indicadores (KPIs)** 
+# **10.7 Indicadores (KPIs)**
 
-- Cumplimiento del cronograma 
+- Cumplimiento del cronograma
 
-- Variación del costo 
+- Variación del costo
 
-- Disponibilidad del sistema 
+- Disponibilidad del sistema
 
-- Tiempo promedio de respuesta 
+- Tiempo promedio de respuesta
 
-- Número de incidencias 
+- Número de incidencias
 
-- Cumplimiento de SLA 
+- Cumplimiento de SLA
 
-- Satisfacción del usuario 
+- Satisfacción del usuario
 
-- Porcentaje de adopción 
+- Porcentaje de adopción
 
-# **CAPÍTULO XI. CIERRE DEL PROYECTO** 
+# **CAPÍTULO XI. CIERRE DEL PROYECTO**
 
-# **11.1 Validación de entregables** 
+# **11.1 Validación de entregables**
 
-# **11.2 Acta de aceptación** 
+# **11.2 Acta de aceptación**
 
-# **11.3 Transferencia operativa** 
+# **11.3 Transferencia operativa**
 
-# **11.4 Documentación final** 
+# **11.4 Documentación final**
 
-- Manual de usuario 
+- Manual de usuario
 
-- Manual técnico 
+- Manual técnico
 
-- Manual de administración 
+- Manual de administración
 
-- Manual de respaldo y recuperación 
-
+- Manual de respaldo y recuperación

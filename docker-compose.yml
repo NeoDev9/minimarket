@@ -6,15 +6,15 @@ services:
         image: sistema-colegio:latest
         restart: unless-stopped
         expose:
-            - "8080"
+            - '8080'
         env_file:
             - .env
         environment:
-            AUTORUN_ENABLED: "true"
-            AUTORUN_LARAVEL_MIGRATION: "true"
-            AUTORUN_LARAVEL_STORAGE_LINK: "true"
-            AUTORUN_LARAVEL_CONFIG_CACHE: "true"
-            PHP_OPCACHE_ENABLE: "1"
+            AUTORUN_ENABLED: 'true'
+            AUTORUN_LARAVEL_MIGRATION: 'true'
+            AUTORUN_LARAVEL_STORAGE_LINK: 'true'
+            AUTORUN_LARAVEL_CONFIG_CACHE: 'true'
+            PHP_OPCACHE_ENABLE: '1'
         depends_on:
             db:
                 condition: service_healthy
@@ -43,9 +43,9 @@ services:
         env_file:
             - .env
         environment:
-            AUTORUN_ENABLED: "false"
+            AUTORUN_ENABLED: 'false'
         healthcheck:
-            test: ["CMD", "healthcheck-queue"]
+            test: ['CMD', 'healthcheck-queue']
             interval: 30s
             timeout: 5s
             retries: 3
@@ -59,7 +59,7 @@ services:
         image: mysql:8.4
         restart: unless-stopped
         ports:
-            - "127.0.0.1:3307:3306"
+            - '127.0.0.1:3307:3306'
         environment:
             MYSQL_DATABASE: ${DB_DATABASE}
             MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
@@ -70,8 +70,8 @@ services:
         healthcheck:
             test:
                 [
-                    "CMD-SHELL",
-                    "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent",
+                    'CMD-SHELL',
+                    'mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent',
                 ]
             interval: 10s
             timeout: 5s

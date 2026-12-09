@@ -6,14 +6,14 @@ cuadrado; para aprovecharlo mejor, se recomienda usar imágenes cuadradas.
 
 ## Requisitos de carga
 
-| Campo | Valor |
-| --- | --- |
-| Proporción recomendada | **1:1 (cuadrada)** |
-| Tamaño recomendado | **800 × 800 px**; es una recomendación, no una regla adicional. |
-| Dimensiones aceptadas | Desde **200 × 200** hasta **4000 × 4000 px**. |
-| Tamaño máximo del archivo | **4 MB** (`MEDIA_MAX_SIZE=4096`, en KB). |
-| Formatos aceptados | JPG, JPEG, PNG y WEBP. |
-| Encuadre recomendado | Producto centrado y completo; fondo neutro o transparente. |
+| Campo                     | Valor                                                           |
+| ------------------------- | --------------------------------------------------------------- |
+| Proporción recomendada    | **1:1 (cuadrada)**                                              |
+| Tamaño recomendado        | **800 × 800 px**; es una recomendación, no una regla adicional. |
+| Dimensiones aceptadas     | Desde **200 × 200** hasta **4000 × 4000 px**.                   |
+| Tamaño máximo del archivo | **4 MB** (`MEDIA_MAX_SIZE=4096`, en KB).                        |
+| Formatos aceptados        | JPG, JPEG, PNG y WEBP.                                          |
+| Encuadre recomendado      | Producto centrado y completo; fondo neutro o transparente.      |
 
 Se pueden cargar desde **Productos → Nuevo producto / Editar producto**.
 

@@ -33,14 +33,14 @@ La solución ofrece un flujo relacionado entre compra recibida, actualización d
 
 ### 1.4 Beneficios esperados
 
-| Beneficio esperado | Mecanismo | Evidencia a recopilar |
-| --- | --- | --- |
-| Mayor visibilidad de existencias | Stock y kardex asociados a compras, ventas, ajustes y devoluciones | Diferencias entre conteo físico y sistema antes/después del piloto |
-| Registro uniforme de ventas | Flujo POS con productos, cantidades, comprobante y método de pago | Porcentaje de ventas del piloto registradas en el sistema |
-| Mejor control de caja | Apertura, efectivo esperado, conteo y diferencia al cierre | Diferencias de caja por turno |
-| Menos trabajo de consolidación | Dashboard, reportes y exportaciones disponibles | Tiempo empleado en elaborar reportes comparables |
-| Responsabilidades más claras | Roles de superadministrador, administrador y cajero | Revisión de permisos y registro de usuarios activos |
-| Trazabilidad de clientes y comprobantes | Datos de cliente ligados a la venta y estado de emisión cuando se use Nubefact | Muestra de registros y comprobantes aceptados/rechazados |
+| Beneficio esperado                      | Mecanismo                                                                      | Evidencia a recopilar                                              |
+| --------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| Mayor visibilidad de existencias        | Stock y kardex asociados a compras, ventas, ajustes y devoluciones             | Diferencias entre conteo físico y sistema antes/después del piloto |
+| Registro uniforme de ventas             | Flujo POS con productos, cantidades, comprobante y método de pago              | Porcentaje de ventas del piloto registradas en el sistema          |
+| Mejor control de caja                   | Apertura, efectivo esperado, conteo y diferencia al cierre                     | Diferencias de caja por turno                                      |
+| Menos trabajo de consolidación          | Dashboard, reportes y exportaciones disponibles                                | Tiempo empleado en elaborar reportes comparables                   |
+| Responsabilidades más claras            | Roles de superadministrador, administrador y cajero                            | Revisión de permisos y registro de usuarios activos                |
+| Trazabilidad de clientes y comprobantes | Datos de cliente ligados a la venta y estado de emisión cuando se use Nubefact | Muestra de registros y comprobantes aceptados/rechazados           |
 
 Los beneficios son esperados, no resultados medidos. Las líneas base y metas se deberán aprobar y medir durante el levantamiento y el piloto.
 
@@ -56,15 +56,15 @@ No se presume que el sistema sustituya contabilidad, planillas, ERP, tienda virt
 
 El presupuesto preliminar deberá calcularse con esta estructura:
 
-| Partida | Base para estimar | Estado |
-| --- | --- | --- |
-| Levantamiento y gestión | Horas del equipo × tarifa acordada | Por cotizar |
-| Configuración, despliegue y seguridad | Entorno, dominio, certificados, base de datos y horas técnicas | Por definir |
-| Migración y depuración de datos | Fuentes, volumen, calidad y método de importación aprobado | Depende del diagnóstico |
-| Integraciones | Planes y credenciales de Nubefact, apisperu u otros proveedores | Opcionales; cotizar con proveedores |
-| Equipos y conectividad | Computadoras, lector de código, impresora, red y respaldo eléctrico requeridos | Por inventariar |
-| Capacitación y soporte | Usuarios, sesiones, materiales y periodo de acompañamiento | Por definir |
-| Contingencia | Reserva propuesta de 10–15 % de costos directos, sujeta a aprobación | No aprobada |
+| Partida                               | Base para estimar                                                              | Estado                              |
+| ------------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------- |
+| Levantamiento y gestión               | Horas del equipo × tarifa acordada                                             | Por cotizar                         |
+| Configuración, despliegue y seguridad | Entorno, dominio, certificados, base de datos y horas técnicas                 | Por definir                         |
+| Migración y depuración de datos       | Fuentes, volumen, calidad y método de importación aprobado                     | Depende del diagnóstico             |
+| Integraciones                         | Planes y credenciales de Nubefact, apisperu u otros proveedores                | Opcionales; cotizar con proveedores |
+| Equipos y conectividad                | Computadoras, lector de código, impresora, red y respaldo eléctrico requeridos | Por inventariar                     |
+| Capacitación y soporte                | Usuarios, sesiones, materiales y periodo de acompañamiento                     | Por definir                         |
+| Contingencia                          | Reserva propuesta de 10–15 % de costos directos, sujeta a aprobación           | No aprobada                         |
 
 La solución usa tecnologías de código abierto en su stack, pero esto no implica que alojamiento, operación, servicios externos o soporte sean gratuitos.
 
@@ -72,15 +72,15 @@ La solución usa tecnologías de código abierto en su stack, pero esto no impli
 
 Los objetivos numéricos de la tabla son **metas iniciales propuestas**, no niveles actuales ni SLA contratados. Se deben ajustar a la operación real y verificar con datos del piloto.
 
-| Indicador | Definición inicial | Meta propuesta para aceptación | Fuente / frecuencia |
-| --- | --- | --- | --- |
-| Adopción de ventas | Ventas registradas en el sistema / ventas del periodo observado | ≥ 95 % durante el piloto, tras estabilización | Caja y conteo operativo / diario |
-| Exactitud de inventario | Productos de muestra sin diferencia / productos contados | ≥ 95 % en muestra acordada | Conteo físico vs. sistema / semanal en piloto |
-| Cierres conciliados | Sesiones cerradas con diferencia explicada / sesiones cerradas | ≥ 95 % | Sesiones de caja / semanal |
-| Disponibilidad | Minutos disponibles / minutos acordados de servicio | Meta inicial ≥ 99,5 % mensual; requiere monitor externo | Monitor sobre `/up` / mensual |
-| Tiempo de respuesta | Percentil 95 de solicitudes críticas en entorno de aceptación | ≤ 2,5 s como objetivo inicial; medir con carga acordada | Monitor/APM / durante UAT y operación |
-| Incidencias críticas abiertas | Incidentes P1 sin resolución o mitigación | 0 al autorizar producción | Mesa de ayuda / diario |
-| Satisfacción | Promedio de encuesta acordada a usuarios piloto | ≥ 4/5 | Encuesta / cierre del piloto |
+| Indicador                     | Definición inicial                                              | Meta propuesta para aceptación                          | Fuente / frecuencia                           |
+| ----------------------------- | --------------------------------------------------------------- | ------------------------------------------------------- | --------------------------------------------- |
+| Adopción de ventas            | Ventas registradas en el sistema / ventas del periodo observado | ≥ 95 % durante el piloto, tras estabilización           | Caja y conteo operativo / diario              |
+| Exactitud de inventario       | Productos de muestra sin diferencia / productos contados        | ≥ 95 % en muestra acordada                              | Conteo físico vs. sistema / semanal en piloto |
+| Cierres conciliados           | Sesiones cerradas con diferencia explicada / sesiones cerradas  | ≥ 95 %                                                  | Sesiones de caja / semanal                    |
+| Disponibilidad                | Minutos disponibles / minutos acordados de servicio             | Meta inicial ≥ 99,5 % mensual; requiere monitor externo | Monitor sobre `/up` / mensual                 |
+| Tiempo de respuesta           | Percentil 95 de solicitudes críticas en entorno de aceptación   | ≤ 2,5 s como objetivo inicial; medir con carga acordada | Monitor/APM / durante UAT y operación         |
+| Incidencias críticas abiertas | Incidentes P1 sin resolución o mitigación                       | 0 al autorizar producción                               | Mesa de ayuda / diario                        |
+| Satisfacción                  | Promedio de encuesta acordada a usuarios piloto                 | ≥ 4/5                                                   | Encuesta / cierre del piloto                  |
 
 ## CAPÍTULO II. ANÁLISIS ORGANIZACIONAL
 
@@ -88,14 +88,14 @@ Los objetivos numéricos de la tabla son **metas iniciales propuestas**, no nive
 
 La solución está orientada a empresas que operan minimarkets en Perú. Los datos de la organización que contratará o usará el sistema deben completarse en el inicio del proyecto.
 
-| Dato | Situación |
-| --- | --- |
-| Razón social / nombre comercial | Pendiente de confirmar |
-| RUC y domicilio fiscal | Pendientes; obtener por canal autorizado, no incluir aquí datos personales innecesarios |
-| Número y ubicación de tiendas | Pendiente de levantamiento |
-| Representante / patrocinador | Pendiente de nombramiento |
-| Cantidad de usuarios y turnos | Pendiente de levantamiento |
-| Giro del negocio | Venta minorista de abarrotes y productos de consumo en minimarket; confirmar actividades específicas |
+| Dato                            | Situación                                                                                            |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Razón social / nombre comercial | Pendiente de confirmar                                                                               |
+| RUC y domicilio fiscal          | Pendientes; obtener por canal autorizado, no incluir aquí datos personales innecesarios              |
+| Número y ubicación de tiendas   | Pendiente de levantamiento                                                                           |
+| Representante / patrocinador    | Pendiente de nombramiento                                                                            |
+| Cantidad de usuarios y turnos   | Pendiente de levantamiento                                                                           |
+| Giro del negocio                | Venta minorista de abarrotes y productos de consumo en minimarket; confirmar actividades específicas |
 
 **Misión propuesta (no oficial):** atender las necesidades cotidianas de los clientes mediante una operación de minimarket ordenada, confiable y cercana. La empresa debe aprobar o reemplazar este texto.
 
@@ -139,12 +139,12 @@ Estos puntos son hallazgos de preparación y no significan que se haya medido un
 
 #### Análisis FODA tecnológico
 
-| Categoría | Análisis |
-| --- | --- |
-| Fortalezas | Módulos operativos conectados y documentación funcional existente; aislamiento por tienda y permisos por rol; stack web mantenible, pruebas backend con Pest y observabilidad con Pulse; lector HID compatible con entrada de teclado. |
-| Oportunidades | Unificar la operación de varias tiendas; formalizar indicadores; mejorar trazabilidad y análisis de ventas/stock; habilitar comprobantes electrónicos y consulta de DNI/RUC cuando proceda; establecer respaldo, capacitación y soporte. |
-| Debilidades | Entorno productivo, SLA, costo y responsables aún no documentados; SQLite es la opción de plantilla y el motor de producción debe seleccionarse y probarse; no hay evidencia de pruebas de rendimiento/UAT de una tienda real ni de migración de datos legados. |
-| Amenazas | Caídas de conectividad, servidor o proveedores externos; exposición de credenciales o datos personales por configuración inadecuada; errores de digitación, catálogo incompleto, pérdida de datos, resistencia al cambio y cambios normativos o de costos de terceros. |
+| Categoría     | Análisis                                                                                                                                                                                                                                                               |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Fortalezas    | Módulos operativos conectados y documentación funcional existente; aislamiento por tienda y permisos por rol; stack web mantenible, pruebas backend con Pest y observabilidad con Pulse; lector HID compatible con entrada de teclado.                                 |
+| Oportunidades | Unificar la operación de varias tiendas; formalizar indicadores; mejorar trazabilidad y análisis de ventas/stock; habilitar comprobantes electrónicos y consulta de DNI/RUC cuando proceda; establecer respaldo, capacitación y soporte.                               |
+| Debilidades   | Entorno productivo, SLA, costo y responsables aún no documentados; SQLite es la opción de plantilla y el motor de producción debe seleccionarse y probarse; no hay evidencia de pruebas de rendimiento/UAT de una tienda real ni de migración de datos legados.        |
+| Amenazas      | Caídas de conectividad, servidor o proveedores externos; exposición de credenciales o datos personales por configuración inadecuada; errores de digitación, catálogo incompleto, pérdida de datos, resistencia al cambio y cambios normativos o de costos de terceros. |
 
 ### 2.3 Necesidades del negocio
 
@@ -227,15 +227,15 @@ Preparar e implementar de manera controlada Minimarket SaaS para apoyar la admin
 
 ### 4.1 Acta de Constitución del Proyecto
 
-| Elemento | Definición preliminar |
-| --- | --- |
-| Patrocinador | Gerencia o propietario de la empresa usuaria; nombre pendiente de designación. |
-| Director del Proyecto | Responsable designado por el patrocinador; nombre pendiente. Coordina alcance, plazo, costo, calidad, riesgos y comunicación. |
-| Objetivos | Preparar, probar y poner en operación el sistema en el alcance aprobado; capacitar usuarios y transferir soporte. |
-| Presupuesto preliminar | Por cotizar. Se estimará con horas, infraestructura, servicios, capacitación y reserva aprobada (ver 1.6 y 4.3). |
-| Cronograma preliminar | Propuesta de 8 semanas para una implantación piloto de alcance limitado; se reestimará al conocer número de tiendas, datos e integraciones. |
-| Riesgos iniciales | Datos incompletos; fallas de conectividad/infraestructura; errores de migración; dependencia de terceros; resistencia al cambio; exposición de datos; retraso de credenciales. |
-| Autoridad | El patrocinador aprueba alcance, presupuesto, recursos, cambios mayores y paso a producción. El director coordina actividades dentro de la línea base aprobada. |
+| Elemento               | Definición preliminar                                                                                                                                                          |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Patrocinador           | Gerencia o propietario de la empresa usuaria; nombre pendiente de designación.                                                                                                 |
+| Director del Proyecto  | Responsable designado por el patrocinador; nombre pendiente. Coordina alcance, plazo, costo, calidad, riesgos y comunicación.                                                  |
+| Objetivos              | Preparar, probar y poner en operación el sistema en el alcance aprobado; capacitar usuarios y transferir soporte.                                                              |
+| Presupuesto preliminar | Por cotizar. Se estimará con horas, infraestructura, servicios, capacitación y reserva aprobada (ver 1.6 y 4.3).                                                               |
+| Cronograma preliminar  | Propuesta de 8 semanas para una implantación piloto de alcance limitado; se reestimará al conocer número de tiendas, datos e integraciones.                                    |
+| Riesgos iniciales      | Datos incompletos; fallas de conectividad/infraestructura; errores de migración; dependencia de terceros; resistencia al cambio; exposición de datos; retraso de credenciales. |
+| Autoridad              | El patrocinador aprueba alcance, presupuesto, recursos, cambios mayores y paso a producción. El director coordina actividades dentro de la línea base aprobada.                |
 
 La aprobación de esta acta debe documentarse con nombre, cargo, fecha y firma de patrocinador y director, antes de tratar la propuesta como línea base.
 
@@ -247,23 +247,23 @@ Patrocinador/gerencia; administrador de tienda; cajeros; personal de inventario 
 
 #### Registro
 
-| Interesado | Necesidad / expectativa | Participación | Estado |
-| --- | --- | --- | --- |
-| Patrocinador | Valor, control, costo, riesgos y decisión de aceptación | Aprueba y resuelve escalaciones | Persona por identificar |
-| Administrador de tienda | Configuración, catálogo, compras, inventario, usuarios e informes | Dueño de proceso y UAT | Persona por identificar |
-| Cajero | Flujo rápido y claro para cobrar, operar caja y devolver | Pruebas, capacitación y piloto | Usuarios por identificar |
-| Personal de almacén/compras | Recepción correcta y registro de stock | Validación de compras/kardex | Confirmar si aplica |
-| TI / proveedor de soporte | Instalación, seguridad, respaldo, monitoreo e incidencias | Responsable técnico | Persona/proveedor por contratar o designar |
-| Proveedores externos | Disponibilidad, credenciales y soporte de sus servicios | Habilitación de integración | Confirmar contratos y contacto |
+| Interesado                  | Necesidad / expectativa                                           | Participación                   | Estado                                     |
+| --------------------------- | ----------------------------------------------------------------- | ------------------------------- | ------------------------------------------ |
+| Patrocinador                | Valor, control, costo, riesgos y decisión de aceptación           | Aprueba y resuelve escalaciones | Persona por identificar                    |
+| Administrador de tienda     | Configuración, catálogo, compras, inventario, usuarios e informes | Dueño de proceso y UAT          | Persona por identificar                    |
+| Cajero                      | Flujo rápido y claro para cobrar, operar caja y devolver          | Pruebas, capacitación y piloto  | Usuarios por identificar                   |
+| Personal de almacén/compras | Recepción correcta y registro de stock                            | Validación de compras/kardex    | Confirmar si aplica                        |
+| TI / proveedor de soporte   | Instalación, seguridad, respaldo, monitoreo e incidencias         | Responsable técnico             | Persona/proveedor por contratar o designar |
+| Proveedores externos        | Disponibilidad, credenciales y soporte de sus servicios           | Habilitación de integración     | Confirmar contratos y contacto             |
 
 #### Matriz Poder–Interés
 
-| Grupo | Interesados | Estrategia |
-| --- | --- | --- |
-| Alto poder / alto interés | Patrocinador, administrador responsable | Gestionar de cerca; decisiones y riesgos en comité |
-| Alto poder / interés medio | Proveedor de infraestructura, proveedor fiscal | Mantener satisfecho; acordar ventanas, soporte y escalamiento |
-| Poder medio / alto interés | Cajeros, compras, inventario | Mantener informados e involucrar en pruebas/capacitación |
-| Bajo poder / interés variable | Usuarios indirectos y clientes afectados | Informar cambios de proceso y recoger retroalimentación cuando corresponda |
+| Grupo                         | Interesados                                    | Estrategia                                                                 |
+| ----------------------------- | ---------------------------------------------- | -------------------------------------------------------------------------- |
+| Alto poder / alto interés     | Patrocinador, administrador responsable        | Gestionar de cerca; decisiones y riesgos en comité                         |
+| Alto poder / interés medio    | Proveedor de infraestructura, proveedor fiscal | Mantener satisfecho; acordar ventanas, soporte y escalamiento              |
+| Poder medio / alto interés    | Cajeros, compras, inventario                   | Mantener informados e involucrar en pruebas/capacitación                   |
+| Bajo poder / interés variable | Usuarios indirectos y clientes afectados       | Informar cambios de proceso y recoger retroalimentación cuando corresponda |
 
 La clasificación debe actualizarse cuando se confirmen personas y responsabilidades reales.
 
@@ -311,15 +311,15 @@ La clasificación debe actualizarse cuando se confirmen personas y responsabilid
 
 **Hitos y Gantt referencial (semanas posteriores a la autorización):**
 
-| Actividad / hito | S1 | S2 | S3 | S4 | S5 | S6 | S7 | S8 |
-| --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-| Inicio, diagnóstico y requisitos | ■ | ■ | | | | | | |
-| Diseño de ambiente y seguridad | | ■ | ■ | | | | | |
-| Configuración y preparación de datos | | | ■ | ■ | | | | |
-| Pruebas funcionales e integraciones | | | | ■ | ■ | | | |
-| UAT y correcciones | | | | | ■ | ■ | | |
-| Capacitación y piloto | | | | | | ■ | ■ | |
-| Salida, soporte y aceptación | | | | | | | ■ | ■ |
+| Actividad / hito                     | S1  | S2  | S3  | S4  | S5  | S6  | S7  | S8  |
+| ------------------------------------ | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| Inicio, diagnóstico y requisitos     |  ■  |  ■  |     |     |     |     |     |     |
+| Diseño de ambiente y seguridad       |     |  ■  |  ■  |     |     |     |     |     |
+| Configuración y preparación de datos |     |     |  ■  |  ■  |     |     |     |     |
+| Pruebas funcionales e integraciones  |     |     |     |  ■  |  ■  |     |     |     |
+| UAT y correcciones                   |     |     |     |     |  ■  |  ■  |     |     |
+| Capacitación y piloto                |     |     |     |     |     |  ■  |  ■  |     |
+| Salida, soporte y aceptación         |     |     |     |     |     |     |  ■  |  ■  |
 
 Hitos de control: requisitos aprobados (fin S2); entorno y datos listos (fin S4); UAT aprobada (fin S6); autorización de producción (antes de S7); aceptación y transferencia (fin S8). El calendario es ilustrativo, no una fecha comprometida.
 
@@ -351,16 +351,16 @@ Hitos de control: requisitos aprobados (fin S2); entorno y datos listos (fin S4)
 
 **Matriz RACI** (R = ejecuta; A = aprueba/responde; C = consultado; I = informado):
 
-| Entregable / decisión | Patrocinador | Director | Líder técnico | Administrador | Usuarios clave |
-| --- | :-: | :-: | :-: | :-: | :-: |
-| Acta, alcance y presupuesto | A | R | C | C | I |
-| Requisitos y procesos | I | A | C | R | C |
-| Entorno, seguridad y despliegue | I | A | R | C | I |
-| Calidad de datos y conciliación | I | A | C | R | C |
-| Pruebas técnicas | I | A | R | C | C |
-| UAT y aceptación funcional | A | C | C | R | R |
-| Capacitación y adopción | I | A | C | R | R |
-| Go/no-go de producción | A | R | C | C | I |
+| Entregable / decisión           | Patrocinador | Director | Líder técnico | Administrador | Usuarios clave |
+| ------------------------------- | :----------: | :------: | :-----------: | :-----------: | :------------: |
+| Acta, alcance y presupuesto     |      A       |    R     |       C       |       C       |       I        |
+| Requisitos y procesos           |      I       |    A     |       C       |       R       |       C        |
+| Entorno, seguridad y despliegue |      I       |    A     |       R       |       C       |       I        |
+| Calidad de datos y conciliación |      I       |    A     |       C       |       R       |       C        |
+| Pruebas técnicas                |      I       |    A     |       R       |       C       |       C        |
+| UAT y aceptación funcional      |      A       |    C     |       C       |       R       |       R        |
+| Capacitación y adopción         |      I       |    A     |       C       |       R       |       R        |
+| Go/no-go de producción          |      A       |    R     |       C       |       C       |       I        |
 
 La asignación final debe ajustarse a contratos, responsabilidades y cargos reales.
 
@@ -378,16 +378,16 @@ La asignación final debe ajustarse a contratos, responsabilidades y cargos real
 
 Escala preliminar: probabilidad (P) e impacto (I) bajo/medio/alto, valorados cualitativamente; la matriz se actualizará en cada comité.
 
-| ID / riesgo | P | I | Respuesta / responsable |
-| --- | :-: | :-: | --- |
-| R1: datos iniciales incompletos o erróneos | M | A | Perfilado, plantilla validada, respaldo de fuente y conciliación; administrador |
-| R2: entorno productivo o conectividad no disponible | M | A | Prueba de capacidad, plan alterno y verificación previa; líder técnico |
-| R3: credenciales o servicio externo tardíos/caídos | M | M | Obtener credenciales temprano, pruebas sandbox y procedimiento manual autorizado; director |
-| R4: pérdida o exposición de datos/secrets | B-M | A | Mínimo privilegio, secretos fuera del repositorio, respaldos cifrados y respuesta a incidentes; líder técnico |
-| R5: errores de permisos o separación multi-tienda | B-M | A | Pruebas negativas con usuarios de prueba y revisión de autorización; QA/líder técnico |
-| R6: resistencia o uso paralelo no controlado | M | M | Involucrar usuarios, capacitar, piloto y criterios de corte; administrador |
-| R7: alcance adicional durante implantación | A | M | Registro y evaluación de cambios; patrocinador/director |
-| R8: respaldo no restaurable o recuperación lenta | M | A | Ensayo de restauración y definición de RPO/RTO antes de producción; soporte técnico |
+| ID / riesgo                                         |  P  |  I  | Respuesta / responsable                                                                                       |
+| --------------------------------------------------- | :-: | :-: | ------------------------------------------------------------------------------------------------------------- |
+| R1: datos iniciales incompletos o erróneos          |  M  |  A  | Perfilado, plantilla validada, respaldo de fuente y conciliación; administrador                               |
+| R2: entorno productivo o conectividad no disponible |  M  |  A  | Prueba de capacidad, plan alterno y verificación previa; líder técnico                                        |
+| R3: credenciales o servicio externo tardíos/caídos  |  M  |  M  | Obtener credenciales temprano, pruebas sandbox y procedimiento manual autorizado; director                    |
+| R4: pérdida o exposición de datos/secrets           | B-M |  A  | Mínimo privilegio, secretos fuera del repositorio, respaldos cifrados y respuesta a incidentes; líder técnico |
+| R5: errores de permisos o separación multi-tienda   | B-M |  A  | Pruebas negativas con usuarios de prueba y revisión de autorización; QA/líder técnico                         |
+| R6: resistencia o uso paralelo no controlado        |  M  |  M  | Involucrar usuarios, capacitar, piloto y criterios de corte; administrador                                    |
+| R7: alcance adicional durante implantación          |  A  |  M  | Registro y evaluación de cambios; patrocinador/director                                                       |
+| R8: respaldo no restaurable o recuperación lenta    |  M  |  A  | Ensayo de restauración y definición de RPO/RTO antes de producción; soporte técnico                           |
 
 Las calificaciones son iniciales y deben validarse con la empresa; no sustituyen un análisis cuantitativo ni un plan de continuidad aprobado.
 
@@ -431,46 +431,46 @@ El proceso que actualmente refleja el sistema disponible es: administrar catálo
 
 ### 5.3 Requerimientos funcionales
 
-| ID | Requerimiento | Prioridad | Criterio de aceptación resumido |
-| --- | --- | :-: | --- |
-| RF-01 | Autenticar usuarios y gestionar funciones de perfil/seguridad. | Alta | Usuario autorizado inicia sesión; invitado no accede a módulos protegidos. |
-| RF-02 | Administrar tiendas de la plataforma. | Alta | Solo superadmin gestiona tiendas; operación queda asociada a la tienda correcta. |
-| RF-03 | Aplicar roles y permisos a administración, POS, caja y reportes. | Alta | Intentos no autorizados reciben denegación del servidor, no solo ocultamiento de interfaz. |
-| RF-04 | Administrar categorías y catálogo de productos por tienda. | Alta | CRUD autorizado; SKU/código de barras respeta unicidad definida por tienda. |
-| RF-05 | Registrar compras y sus detalles. | Alta | Guarda proveedor, fechas, estado, items, cantidades y costos. |
-| RF-06 | Procesar una recepción una sola vez. | Alta | Al recibir suma existencias, crea kardex y actualiza costo promedio sin duplicación. |
-| RF-07 | Registrar entradas y salidas manuales de inventario. | Alta | Exige producto, dirección, cantidad y motivo; deja movimiento trazable. |
-| RF-08 | Buscar productos en POS y aceptar código de barras o SKU. | Alta | Producto disponible puede agregarse; inexistente o sin stock informa al usuario. |
-| RF-09 | Registrar ventas con una forma de pago soportada. | Alta | Efectivo valida monto recibido y calcula vuelto; métodos electrónicos registran pago exacto. |
-| RF-10 | Exigir caja abierta para registrar una venta POS. | Alta | No permite completar operación si no hay sesión de caja abierta. |
-| RF-11 | Controlar stock y trazabilidad por venta/anulación. | Alta | Venta pagada genera salida; anulación permitida repone stock según autorización/reglas. |
-| RF-12 | Gestionar clientes vinculados a venta y consulta documental opcional. | Media | Reglas de DNI/RUC y cliente genérico se aplican; integración requiere token válido. |
-| RF-13 | Emitir boleta/factura opcional a través de Nubefact y conservar respuesta. | Media | Registra estado/respuesta; permite reintento conforme a reglas y credenciales vigentes. |
-| RF-14 | Gestionar devoluciones y reembolso. | Alta | Limita cantidades a lo pendiente; registra el destino de inventario; exige sesión de caja abierta para reembolso en efectivo y lo asocia a esa sesión; deja el reembolso digital pendiente hasta confirmación. |
-| RF-15 | Abrir/cerrar caja y conservar datos de arqueo. | Alta | Calcula efectivo esperado y diferencia; pagos no efectivo se muestran aparte. |
-| RF-16 | Consultar dashboard y reportes de tienda. | Media | Métricas quedan limitadas a tienda y periodo autorizados. |
-| RF-17 | Exportar reportes CSV, Excel y PDF. | Media | Exporta los datos autorizados del periodo seleccionado. |
-| RF-18 | Gestionar usuarios de una tienda y datos básicos de tienda. | Alta | Administrador opera solo sobre su ámbito autorizado. |
-| RF-19 | Mostrar observabilidad interna a superadmin y permitir comprobación externa de disponibilidad. | Media | `/pulse` restringido; `/up` disponible para monitor según configuración. |
+| ID    | Requerimiento                                                                                  | Prioridad | Criterio de aceptación resumido                                                                                                                                                                                |
+| ----- | ---------------------------------------------------------------------------------------------- | :-------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| RF-01 | Autenticar usuarios y gestionar funciones de perfil/seguridad.                                 |   Alta    | Usuario autorizado inicia sesión; invitado no accede a módulos protegidos.                                                                                                                                     |
+| RF-02 | Administrar tiendas de la plataforma.                                                          |   Alta    | Solo superadmin gestiona tiendas; operación queda asociada a la tienda correcta.                                                                                                                               |
+| RF-03 | Aplicar roles y permisos a administración, POS, caja y reportes.                               |   Alta    | Intentos no autorizados reciben denegación del servidor, no solo ocultamiento de interfaz.                                                                                                                     |
+| RF-04 | Administrar categorías y catálogo de productos por tienda.                                     |   Alta    | CRUD autorizado; SKU/código de barras respeta unicidad definida por tienda.                                                                                                                                    |
+| RF-05 | Registrar compras y sus detalles.                                                              |   Alta    | Guarda proveedor, fechas, estado, items, cantidades y costos.                                                                                                                                                  |
+| RF-06 | Procesar una recepción una sola vez.                                                           |   Alta    | Al recibir suma existencias, crea kardex y actualiza costo promedio sin duplicación.                                                                                                                           |
+| RF-07 | Registrar entradas y salidas manuales de inventario.                                           |   Alta    | Exige producto, dirección, cantidad y motivo; deja movimiento trazable.                                                                                                                                        |
+| RF-08 | Buscar productos en POS y aceptar código de barras o SKU.                                      |   Alta    | Producto disponible puede agregarse; inexistente o sin stock informa al usuario.                                                                                                                               |
+| RF-09 | Registrar ventas con una forma de pago soportada.                                              |   Alta    | Efectivo valida monto recibido y calcula vuelto; métodos electrónicos registran pago exacto.                                                                                                                   |
+| RF-10 | Exigir caja abierta para registrar una venta POS.                                              |   Alta    | No permite completar operación si no hay sesión de caja abierta.                                                                                                                                               |
+| RF-11 | Controlar stock y trazabilidad por venta/anulación.                                            |   Alta    | Venta pagada genera salida; anulación permitida repone stock según autorización/reglas.                                                                                                                        |
+| RF-12 | Gestionar clientes vinculados a venta y consulta documental opcional.                          |   Media   | Reglas de DNI/RUC y cliente genérico se aplican; integración requiere token válido.                                                                                                                            |
+| RF-13 | Emitir boleta/factura opcional a través de Nubefact y conservar respuesta.                     |   Media   | Registra estado/respuesta; permite reintento conforme a reglas y credenciales vigentes.                                                                                                                        |
+| RF-14 | Gestionar devoluciones y reembolso.                                                            |   Alta    | Limita cantidades a lo pendiente; registra el destino de inventario; exige sesión de caja abierta para reembolso en efectivo y lo asocia a esa sesión; deja el reembolso digital pendiente hasta confirmación. |
+| RF-15 | Abrir/cerrar caja y conservar datos de arqueo.                                                 |   Alta    | Calcula efectivo esperado y diferencia; pagos no efectivo se muestran aparte.                                                                                                                                  |
+| RF-16 | Consultar dashboard y reportes de tienda.                                                      |   Media   | Métricas quedan limitadas a tienda y periodo autorizados.                                                                                                                                                      |
+| RF-17 | Exportar reportes CSV, Excel y PDF.                                                            |   Media   | Exporta los datos autorizados del periodo seleccionado.                                                                                                                                                        |
+| RF-18 | Gestionar usuarios de una tienda y datos básicos de tienda.                                    |   Alta    | Administrador opera solo sobre su ámbito autorizado.                                                                                                                                                           |
+| RF-19 | Mostrar observabilidad interna a superadmin y permitir comprobación externa de disponibilidad. |   Media   | `/pulse` restringido; `/up` disponible para monitor según configuración.                                                                                                                                       |
 
 Los requisitos RF describen las capacidades documentadas actualmente y deben confirmarse contra la versión instalada y los criterios específicos del cliente antes de firmar aceptación.
 
 ### 5.4 Requerimientos no funcionales
 
-| ID | Requisito / propuesta verificable |
-| --- | --- |
-| RNF-01 Seguridad | TLS en producción; secretos fuera del repositorio; mínimo privilegio; contraseñas protegidas; pruebas de acceso y separación entre tiendas. |
-| RNF-02 Disponibilidad | Acordar horario y meta mensual; 99,5 % es meta inicial propuesta, no SLA vigente. Monitor externo debe consultar `/up`. |
-| RNF-03 Rendimiento | Medir con carga representativa; meta inicial de percentil 95 ≤ 2,5 s para operaciones acordadas, excepto dependencias externas. |
-| RNF-04 Integridad | Operaciones de compra, venta, stock, devolución y caja deben persistir de manera coherente; conciliar datos de prueba y muestra. |
-| RNF-05 Recuperación | Definir RPO/RTO, frecuencia y retención con el negocio; probar restauración antes de producción. Valores aún pendientes. |
-| RNF-06 Compatibilidad | Probar navegadores y dispositivos que se usarán; el lector debe enviar entrada de teclado y Enter. |
-| RNF-07 Usabilidad | Capacitar usuarios y validar tareas habituales de cajero/administrador con guiones UAT. |
-| RNF-08 Escalabilidad | Dimensionar por tiendas, usuarios concurrentes y transacciones reales; validar en pruebas de carga antes de crecer. |
-| RNF-09 Privacidad | Minimizar documentos personales, restringir acceso, definir retención y atender obligaciones legales aplicables. |
-| RNF-10 Mantenibilidad | Mantener documentación, migraciones, pruebas y scripts de lint/type-check/build del repositorio. |
+| ID                    | Requisito / propuesta verificable                                                                                                                |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| RNF-01 Seguridad      | TLS en producción; secretos fuera del repositorio; mínimo privilegio; contraseñas protegidas; pruebas de acceso y separación entre tiendas.      |
+| RNF-02 Disponibilidad | Acordar horario y meta mensual; 99,5 % es meta inicial propuesta, no SLA vigente. Monitor externo debe consultar `/up`.                          |
+| RNF-03 Rendimiento    | Medir con carga representativa; meta inicial de percentil 95 ≤ 2,5 s para operaciones acordadas, excepto dependencias externas.                  |
+| RNF-04 Integridad     | Operaciones de compra, venta, stock, devolución y caja deben persistir de manera coherente; conciliar datos de prueba y muestra.                 |
+| RNF-05 Recuperación   | Definir RPO/RTO, frecuencia y retención con el negocio; probar restauración antes de producción. Valores aún pendientes.                         |
+| RNF-06 Compatibilidad | Probar navegadores y dispositivos que se usarán; el lector debe enviar entrada de teclado y Enter.                                               |
+| RNF-07 Usabilidad     | Capacitar usuarios y validar tareas habituales de cajero/administrador con guiones UAT.                                                          |
+| RNF-08 Escalabilidad  | Dimensionar por tiendas, usuarios concurrentes y transacciones reales; validar en pruebas de carga antes de crecer.                              |
+| RNF-09 Privacidad     | Minimizar documentos personales, restringir acceso, definir retención y atender obligaciones legales aplicables.                                 |
+| RNF-10 Mantenibilidad | Mantener documentación, migraciones, pruebas y scripts de lint/type-check/build del repositorio.                                                 |
 | RNF-11 Observabilidad | Pulse registra métricas internas según configuración; métricas de servidor requieren proceso `pulse:check` y `/up` no reemplaza monitor externo. |
-| RNF-12 Idioma/moneda | Aplicación en español y contexto peruano; valores tributarios/moneda se confirman con configuración y asesoría responsable. |
+| RNF-12 Idioma/moneda  | Aplicación en español y contexto peruano; valores tributarios/moneda se confirman con configuración y asesoría responsable.                      |
 
 ### 5.5 Reglas de negocio
 
@@ -489,17 +489,17 @@ Los requisitos RF describen las capacidades documentadas actualmente y deben con
 
 ### 5.6 Casos de uso o historias de usuario
 
-| ID | Actor / historia | Resultado esperado |
-| --- | --- | --- |
-| CU-01 | Como administrador, quiero mantener productos y categorías para disponer de un catálogo correcto. | Catálogo de mi tienda guardado con validaciones de unicidad y permisos. |
-| CU-02 | Como administrador, quiero registrar una compra recibida para actualizar stock y costo. | Recepción y movimiento de inventario trazables, sin duplicación. |
-| CU-03 | Como cajero, quiero abrir caja con efectivo inicial antes de atender. | Sesión abierta asociada al cajero y disponible para el POS. |
-| CU-04 | Como cajero, quiero escanear/buscar productos y cobrar una venta. | Venta guardada, pago/vuelto correctos y salida de stock asociada. |
-| CU-05 | Como cajero, quiero consultar DNI/RUC si corresponde al comprobante. | Datos devueltos por proveedor disponible; fallos externos informados sin exponer token. |
-| CU-06 | Como cajero, quiero registrar devolución autorizada. | Cantidad pendiente y destino de inventario validados; reembolso en efectivo asociado a una sesión abierta, o reembolso digital pendiente de confirmación. |
-| CU-07 | Como cajero, quiero cerrar caja y comparar efectivo contado. | Diferencia de efectivo registrada y pagos no efectivo separados. |
-| CU-08 | Como administrador, quiero consultar reportes de mi tienda. | Indicadores y exportaciones limitados al periodo/tienda autorizados. |
-| CU-09 | Como superadmin, quiero administrar tiendas y monitorear la plataforma. | Gestión de tiendas y acceso a Pulse restringidos a ese rol. |
+| ID    | Actor / historia                                                                                  | Resultado esperado                                                                                                                                        |
+| ----- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CU-01 | Como administrador, quiero mantener productos y categorías para disponer de un catálogo correcto. | Catálogo de mi tienda guardado con validaciones de unicidad y permisos.                                                                                   |
+| CU-02 | Como administrador, quiero registrar una compra recibida para actualizar stock y costo.           | Recepción y movimiento de inventario trazables, sin duplicación.                                                                                          |
+| CU-03 | Como cajero, quiero abrir caja con efectivo inicial antes de atender.                             | Sesión abierta asociada al cajero y disponible para el POS.                                                                                               |
+| CU-04 | Como cajero, quiero escanear/buscar productos y cobrar una venta.                                 | Venta guardada, pago/vuelto correctos y salida de stock asociada.                                                                                         |
+| CU-05 | Como cajero, quiero consultar DNI/RUC si corresponde al comprobante.                              | Datos devueltos por proveedor disponible; fallos externos informados sin exponer token.                                                                   |
+| CU-06 | Como cajero, quiero registrar devolución autorizada.                                              | Cantidad pendiente y destino de inventario validados; reembolso en efectivo asociado a una sesión abierta, o reembolso digital pendiente de confirmación. |
+| CU-07 | Como cajero, quiero cerrar caja y comparar efectivo contado.                                      | Diferencia de efectivo registrada y pagos no efectivo separados.                                                                                          |
+| CU-08 | Como administrador, quiero consultar reportes de mi tienda.                                       | Indicadores y exportaciones limitados al periodo/tienda autorizados.                                                                                      |
+| CU-09 | Como superadmin, quiero administrar tiendas y monitorear la plataforma.                           | Gestión de tiendas y acceso a Pulse restringidos a ese rol.                                                                                               |
 
 ```mermaid
 flowchart LR
@@ -516,22 +516,22 @@ flowchart LR
 
 ### 5.7 Matriz de trazabilidad de requisitos
 
-| Requisito | Módulo / referencia | Verificación de aceptación |
-| --- | --- | --- |
-| RF-01, RF-03 | Fortify, Gates y rutas protegidas | Invitado/rol no autorizado recibe denegación; rol permitido completa tarea. |
-| RF-02 | Administración de tiendas | Superadmin crea/gestiona tienda; rol de tienda no administra plataforma. |
-| RF-04 | Categorías y productos | CRUD, unicidad de código por tienda y prueba cruzada entre tiendas. |
-| RF-05, RF-06 | Compras e inventario | Compra pendiente no modifica stock; recibida genera movimiento una sola vez. |
-| RF-07 | Inventario/kardex | Entrada/salida refleja dirección, cantidad, motivo y tienda. |
-| RF-08, RF-09, RF-10 | POS y caja | Escaneo, caja obligatoria, cálculo de vuelto y medios de pago probados. |
-| RF-11 | Ventas/anulación | Stock baja al pagar y se repone en anulación aprobada. |
-| RF-12, RF-13 | Clientes, documento, Nubefact | Escenarios DNI/RUC y comprobante con sandbox/credenciales de prueba. |
-| RF-14 | Devoluciones | Límites de cantidad, destino de stock, requisito y asociación de sesión para efectivo, y confirmación de reembolso digital probados. |
-| RF-15 | Caja/arqueo | Inicial, esperado, contado y diferencia calculados y guardados. |
-| RF-16, RF-17 | Dashboard/reportes | Periodo y tienda correctos; exportaciones legibles y autorizadas. |
-| RF-18 | Usuarios/tienda | Administración dentro del ámbito autorizado. |
-| RF-19, RNF-02, RNF-11 | Pulse y `/up` | Acceso restringido, `pulse:check` observado y monitor externo configurado. |
-| RNF-01, RNF-04, RNF-05 | Infraestructura y base de datos | Revisión de seguridad, consistencia y prueba documentada de restauración. |
+| Requisito              | Módulo / referencia               | Verificación de aceptación                                                                                                           |
+| ---------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| RF-01, RF-03           | Fortify, Gates y rutas protegidas | Invitado/rol no autorizado recibe denegación; rol permitido completa tarea.                                                          |
+| RF-02                  | Administración de tiendas         | Superadmin crea/gestiona tienda; rol de tienda no administra plataforma.                                                             |
+| RF-04                  | Categorías y productos            | CRUD, unicidad de código por tienda y prueba cruzada entre tiendas.                                                                  |
+| RF-05, RF-06           | Compras e inventario              | Compra pendiente no modifica stock; recibida genera movimiento una sola vez.                                                         |
+| RF-07                  | Inventario/kardex                 | Entrada/salida refleja dirección, cantidad, motivo y tienda.                                                                         |
+| RF-08, RF-09, RF-10    | POS y caja                        | Escaneo, caja obligatoria, cálculo de vuelto y medios de pago probados.                                                              |
+| RF-11                  | Ventas/anulación                  | Stock baja al pagar y se repone en anulación aprobada.                                                                               |
+| RF-12, RF-13           | Clientes, documento, Nubefact     | Escenarios DNI/RUC y comprobante con sandbox/credenciales de prueba.                                                                 |
+| RF-14                  | Devoluciones                      | Límites de cantidad, destino de stock, requisito y asociación de sesión para efectivo, y confirmación de reembolso digital probados. |
+| RF-15                  | Caja/arqueo                       | Inicial, esperado, contado y diferencia calculados y guardados.                                                                      |
+| RF-16, RF-17           | Dashboard/reportes                | Periodo y tienda correctos; exportaciones legibles y autorizadas.                                                                    |
+| RF-18                  | Usuarios/tienda                   | Administración dentro del ámbito autorizado.                                                                                         |
+| RF-19, RNF-02, RNF-11  | Pulse y `/up`                     | Acceso restringido, `pulse:check` observado y monitor externo configurado.                                                           |
+| RNF-01, RNF-04, RNF-05 | Infraestructura y base de datos   | Revisión de seguridad, consistencia y prueba documentada de restauración.                                                            |
 
 La matriz de ejecución final incluirá identificador de caso, ambiente, datos de prueba, resultado, evidencia, defecto relacionado y responsable de aprobación.
 
@@ -698,13 +698,13 @@ El alcance del sistema existente incluye parametrización y uso de: tiendas y ro
 
 ### 7.4 Integración con otros sistemas
 
-| Integración | Propósito | Requisito / control |
-| --- | --- | --- |
-| Nubefact | Emisión opcional de boletas/facturas y consulta de respuesta/enlaces | Cuenta y series válidas, `NUBEFACT_RUTA`, `NUBEFACT_TOKEN`, conectividad y pruebas autorizadas |
-| apisperu | Consulta opcional de DNI/RUC desde backend | Token válido; límite/caché descritos; informar fallas del proveedor |
-| S3 | Almacenamiento opcional de imágenes | Bucket y credenciales; probar acceso y recuperación; no se requiere CloudFront |
-| Correo | Envío si la organización lo habilita | SMTP/servicio y remitente configurados; plantilla local usa log |
-| Monitor externo | Disponibilidad general | Consultar `/up`; Pulse interno no sustituye esta comprobación |
+| Integración     | Propósito                                                            | Requisito / control                                                                            |
+| --------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Nubefact        | Emisión opcional de boletas/facturas y consulta de respuesta/enlaces | Cuenta y series válidas, `NUBEFACT_RUTA`, `NUBEFACT_TOKEN`, conectividad y pruebas autorizadas |
+| apisperu        | Consulta opcional de DNI/RUC desde backend                           | Token válido; límite/caché descritos; informar fallas del proveedor                            |
+| S3              | Almacenamiento opcional de imágenes                                  | Bucket y credenciales; probar acceso y recuperación; no se requiere CloudFront                 |
+| Correo          | Envío si la organización lo habilita                                 | SMTP/servicio y remitente configurados; plantilla local usa log                                |
+| Monitor externo | Disponibilidad general                                               | Consultar `/up`; Pulse interno no sustituye esta comprobación                                  |
 
 No se presume integración con sistemas contables, ERP, pagos, balanzas u otros; requieren análisis y aprobación específica.
 
@@ -766,13 +766,13 @@ Identificar preocupaciones mediante entrevistas y observación del piloto; disti
 
 ### 8.4 Plan de comunicación
 
-| Momento | Audiencia | Mensaje / canal | Responsable |
-| --- | --- | --- | --- |
-| Inicio | Toda persona afectada | Objetivo, alcance, fechas, responsables; reunión y resumen | Patrocinador / director |
-| Antes de UAT | Usuarios clave | Guiones, datos de prueba, criterios y canal de defectos | QA / administrador |
-| Antes de despliegue | Usuarios de tienda | Ventana, pasos, contingencia, contactos y corte de datos | Director / administrador |
-| Durante piloto | Equipo de tienda | Estado, incidencias y avisos operativos en canal autorizado | Soporte |
-| Cierre | Gerencia y usuarios | Resultados, pendientes, aceptación y soporte posterior | Director |
+| Momento             | Audiencia             | Mensaje / canal                                             | Responsable              |
+| ------------------- | --------------------- | ----------------------------------------------------------- | ------------------------ |
+| Inicio              | Toda persona afectada | Objetivo, alcance, fechas, responsables; reunión y resumen  | Patrocinador / director  |
+| Antes de UAT        | Usuarios clave        | Guiones, datos de prueba, criterios y canal de defectos     | QA / administrador       |
+| Antes de despliegue | Usuarios de tienda    | Ventana, pasos, contingencia, contactos y corte de datos    | Director / administrador |
+| Durante piloto      | Equipo de tienda      | Estado, incidencias y avisos operativos en canal autorizado | Soporte                  |
+| Cierre              | Gerencia y usuarios   | Resultados, pendientes, aceptación y soporte posterior      | Director                 |
 
 ## CAPÍTULO IX. PUESTA EN PRODUCCIÓN
 
@@ -806,12 +806,12 @@ Durante el periodo inicial acordado (propuesta: dos semanas), revisar diariament
 
 Definir canal, horario, responsables, severidades, tiempos de primera respuesta/resolución, escalamiento y comunicación antes del go-live. Niveles propuestos:
 
-| Severidad | Ejemplo | Atención propuesta |
-| --- | --- | --- |
-| P1 crítica | Sistema caído en toda la operación o incidente de seguridad/datos | Contacto inmediato al responsable; priorizar recuperación y comunicación |
-| P2 alta | Flujo principal bloqueado para una tienda o inconsistencia importante | Asignación prioritaria y alternativa operativa aprobada |
-| P3 media | Función secundaria degradada con alternativa disponible | Programar diagnóstico/corrección en horario acordado |
-| P4 baja | Consulta, mejora visual o solicitud no urgente | Registrar y evaluar en backlog/cambio |
+| Severidad  | Ejemplo                                                               | Atención propuesta                                                       |
+| ---------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| P1 crítica | Sistema caído en toda la operación o incidente de seguridad/datos     | Contacto inmediato al responsable; priorizar recuperación y comunicación |
+| P2 alta    | Flujo principal bloqueado para una tienda o inconsistencia importante | Asignación prioritaria y alternativa operativa aprobada                  |
+| P3 media   | Función secundaria degradada con alternativa disponible               | Programar diagnóstico/corrección en horario acordado                     |
+| P4 baja    | Consulta, mejora visual o solicitud no urgente                        | Registrar y evaluar en backlog/cambio                                    |
 
 Los tiempos concretos y cobertura deben acordarse por contrato; esta tabla no representa un SLA existente.
 
@@ -845,16 +845,16 @@ Registrar identificador, hora, módulo, tienda afectada, severidad, impacto, ver
 
 Las fórmulas son definiciones propuestas. Metas y SLA se confirman con el patrocinador; la documentación actual no aporta histórico de operación real.
 
-| KPI | Cálculo / observación | Meta inicial / fuente |
-| --- | --- | --- |
-| Cumplimiento del cronograma | Hitos completados a tiempo / hitos planificados | ≥ 90 % propuesta; actas y tablero semanal |
-| Variación del costo | (Costo real − costo planificado) / costo planificado × 100 | Tolerancia a aprobar; control mensual |
-| Disponibilidad del sistema | Tiempo disponible / tiempo acordado × 100 | 99,5 % meta propuesta; monitor externo `/up` |
-| Tiempo promedio de respuesta | Media y percentil 95 en rutas críticas | Meta propuesta p95 ≤ 2,5 s, medir con carga acordada |
-| Número de incidencias | Conteo por severidad y periodo | Tendencia decreciente; mesa de ayuda semanal |
-| Cumplimiento de SLA | Casos dentro de los tiempos contratados / total | Definir después del contrato |
-| Satisfacción del usuario | Promedio de encuesta, escala 1–5 | ≥ 4 propuesta; final de piloto/mes |
-| Porcentaje de adopción | Transacciones realizadas en sistema / transacciones observadas | ≥ 95 % propuesta tras estabilización |
+| KPI                          | Cálculo / observación                                          | Meta inicial / fuente                                |
+| ---------------------------- | -------------------------------------------------------------- | ---------------------------------------------------- |
+| Cumplimiento del cronograma  | Hitos completados a tiempo / hitos planificados                | ≥ 90 % propuesta; actas y tablero semanal            |
+| Variación del costo          | (Costo real − costo planificado) / costo planificado × 100     | Tolerancia a aprobar; control mensual                |
+| Disponibilidad del sistema   | Tiempo disponible / tiempo acordado × 100                      | 99,5 % meta propuesta; monitor externo `/up`         |
+| Tiempo promedio de respuesta | Media y percentil 95 en rutas críticas                         | Meta propuesta p95 ≤ 2,5 s, medir con carga acordada |
+| Número de incidencias        | Conteo por severidad y periodo                                 | Tendencia decreciente; mesa de ayuda semanal         |
+| Cumplimiento de SLA          | Casos dentro de los tiempos contratados / total                | Definir después del contrato                         |
+| Satisfacción del usuario     | Promedio de encuesta, escala 1–5                               | ≥ 4 propuesta; final de piloto/mes                   |
+| Porcentaje de adopción       | Transacciones realizadas en sistema / transacciones observadas | ≥ 95 % propuesta tras estabilización                 |
 
 También se recomienda monitorear diferencia de inventario y porcentaje de cierres con diferencia explicada, aunque no figuren como KPI explícito del esquema, porque reflejan el objetivo operativo del proyecto.
 
