@@ -20,6 +20,7 @@ interface Props {
 
 defineProps<Props>();
 const page = usePage();
+const currentUserId = computed(() => page.props.auth.user.id);
 const flash = computed(
     () => page.props.flash as { success?: string; error?: string },
 );
@@ -160,6 +161,7 @@ const roleLabel = (role: string) =>
                                         <Edit2 class="h-4 w-4" />
                                     </Link>
                                     <button
+                                        v-if="user.id !== currentUserId"
                                         @click="handleDelete(user)"
                                         class="inline-flex items-center gap-1 rounded px-2 py-1 text-danger transition-colors hover:bg-danger/10"
                                     >
