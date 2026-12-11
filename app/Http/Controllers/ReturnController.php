@@ -150,7 +150,7 @@ class ReturnController extends Controller
                 'estado_reembolso' => $reembolsoCompletado ? 'completed' : 'pending',
                 'reembolso_confirmado_en' => $reembolsoCompletado ? now() : null,
                 'reembolso_confirmado_por_id' => $reembolsoCompletado ? $user->id : null,
-                'referencia_reembolso' => $reembolsoCompletado ? 'EFECTIVO-CAJA-'.$sesion?->id : null,
+                'referencia_reembolso' => $reembolsoCompletado ? 'EFECTIVO-CAJA-'.$sesion->id : null,
                 'notas' => $data['notes'] ?? null,
                 ...$documento,
             ]);
