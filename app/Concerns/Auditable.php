@@ -11,6 +11,7 @@ trait Auditable
     private static array $auditExcludedAttributes = [
         'password',
         'remember_token',
+        'active_session_id',
         'two_factor_secret',
         'two_factor_recovery_codes',
         'updated_at',

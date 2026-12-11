@@ -198,6 +198,8 @@ class InventarioCajaTest extends TestCase
             'monto_inicial' => 50,
         ])->assertRedirect('/caja');
 
+        $sesionAutenticadaUno = session()->all();
+
         $this->actingAs($cajeroDos)->post('/caja/abrir', [
             'monto_inicial' => 30,
         ])->assertRedirect('/caja');
@@ -227,7 +229,7 @@ class InventarioCajaTest extends TestCase
                 ->component('Caja/Admin')
                 ->has('abiertas', 2));
 
-        $this->actingAs($cajeroUno)->post('/caja/cerrar', [
+        $this->withSession($sesionAutenticadaUno)->actingAs($cajeroUno)->post('/caja/cerrar', [
             'monto_contado' => 50,
         ])->assertRedirect('/caja');
 
