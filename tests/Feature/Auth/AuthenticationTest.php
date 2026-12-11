@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Laravel\Fortify\Features;
 
@@ -75,3 +77,75 @@ test('users are rate limited', function () {
 
     $response->assertTooManyRequests();
 });
+
+test('a successful login checks the password hash only once', function (bool $twoFactorEnabled) {
+    if (! $twoFactorEnabled) {
+        config(['fortify.features' => []]);
+    }
+
+    $user = User::factory()->create();
+    $hasher = Hash::getFacadeRoot();
+
+    $countingHasher = Mockery::mock($hasher);
+    $countingHasher->shouldReceive('check')->andReturnUsing(
+        fn (string $value, string $hashedValue, array $options = []): bool => $hasher->check($value, $hashedValue, $options),
+    );
+    Auth::guard('web')->getProvider()->setHasher($countingHasher);
+
+    $this->post(route('login.store'), [
+        'email' => $user->email,
+        'password' => 'password',
+    ])->assertRedirect(route('dashboard', absolute: false));
+
+    $this->assertAuthenticatedAs($user);
+    $countingHasher->shouldHaveReceived('check')->once();
+})->with([true, false]);
+
+test('an unknown email cannot authenticate', function () {
+    $this->post(route('login.store'), [
+        'email' => 'missing@example.com',
+        'password' => 'password',
+    ])->assertSessionHasErrors('email');
+
+    $this->assertGuest();
+});
+
+test('a previous successful login cannot authenticate a later request with a wrong password', function () {
+    $user = User::factory()->create();
+
+    $this->post(route('login.store'), [
+        'email' => $user->email,
+        'password' => 'password',
+    ])->assertRedirect(route('dashboard', absolute: false));
+
+    $this->post(route('logout'))->assertRedirect(route('home'));
+    Auth::forgetGuards();
+
+    $this->post(route('login.store'), [
+        'email' => $user->email,
+        'password' => 'wrong-password',
+    ])->assertSessionHasErrors('email');
+
+    $this->assertGuest();
+});
+
+test('login preserves the configured password rehash policy', function (bool $rehash) {
+    config(['hashing.rehash_on_login' => $rehash]);
+    $user = User::factory()->create();
+    $originalHash = $user->password;
+    Hash::driver()->setRounds(5);
+
+    $this->post(route('login.store'), [
+        'email' => $user->email,
+        'password' => 'password',
+    ])->assertRedirect(route('dashboard', absolute: false));
+
+    $this->assertAuthenticatedAs($user);
+
+    if ($rehash) {
+        expect($user->fresh()->password)->not->toBe($originalHash);
+        expect(Hash::needsRehash($user->fresh()->password))->toBeFalse();
+    } else {
+        expect($user->fresh()->password)->toBe($originalHash);
+    }
+})->with([true, false]);

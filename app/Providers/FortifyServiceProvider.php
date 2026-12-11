@@ -3,8 +3,11 @@
 namespace App\Providers;
 
 use App\Actions\Fortify\ResetUserPassword;
+use Illuminate\Auth\SessionGuard;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
@@ -39,6 +42,33 @@ class FortifyServiceProvider extends ServiceProvider
     private function configureActions(): void
     {
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
+
+        Fortify::authenticateUsing(function (Request $request): ?Authenticatable {
+            $verifiedUser = $request->attributes->get('fortify.verified_user');
+
+            if ($verifiedUser instanceof Authenticatable) {
+                return $verifiedUser;
+            }
+
+            /** @var SessionGuard $guard */
+            $guard = Auth::guard(config('fortify.guard'));
+            $provider = $guard->getProvider();
+            $credentials = $request->only(Fortify::username(), 'password');
+            $user = $provider->retrieveByCredentials($credentials);
+
+            if (! $user || ! $provider->validateCredentials($user, $credentials)) {
+                return null;
+            }
+
+            if (config('hashing.rehash_on_login', true)) {
+                $provider->rehashPasswordIfRequired($user, $credentials);
+            }
+
+            // Fortify checks credentials in both the 2FA and login steps of this request.
+            $request->attributes->set('fortify.verified_user', $user);
+
+            return $user;
+        });
     }
 
     /**
